@@ -1,0 +1,287 @@
+[
+ {
+  "prof": "Leatherworking",
+  "out": 6467,
+  "made": 1,
+  "skill": 80,
+  "reag": [
+   [
+    6471,
+    2
+   ],
+   [
+    6470,
+    6
+   ],
+   [
+    2321,
+    2
+   ]
+  ],
+  "src": "forever-verified"
+ },
+ {
+  "prof": "Leatherworking",
+  "out": 6468,
+  "made": 1,
+  "skill": 90,
+  "reag": [
+   [
+    6471,
+    10
+   ],
+   [
+    6470,
+    10
+   ],
+   [
+    2321,
+    2
+   ]
+  ],
+  "src": "forever-verified"
+ },
+ {
+  "prof": "Leatherworking",
+  "out": 6466,
+  "made": 1,
+  "skill": 65,
+  "reag": [
+   [
+    6470,
+    8
+   ],
+   [
+    4231,
+    1
+   ],
+   [
+    2321,
+    1
+   ]
+  ],
+  "src": "forever-verified"
+ },
+ {
+  "prof": "Leatherworking",
+  "out": 5958,
+  "made": 1,
+  "skill": 80,
+  "reag": [
+   [
+    2319,
+    8
+   ],
+   [
+    2997,
+    1
+   ],
+   [
+    2321,
+    1
+   ]
+  ],
+  "src": "forever-verified"
+ },
+ {
+  "prof": "Leatherworking",
+  "out": 7284,
+  "made": 1,
+  "skill": 95,
+  "reag": [
+   [
+    7287,
+    6
+   ],
+   [
+    2319,
+    4
+   ],
+   [
+    2321,
+    1
+   ]
+  ],
+  "src": "forever-verified"
+ },
+ {
+  "prof": "Leatherworking",
+  "out": 20575,
+  "made": 1,
+  "skill": 75,
+  "reag": [
+   [
+    2319,
+    8
+   ],
+   [
+    7286,
+    8
+   ],
+   [
+    4231,
+    1
+   ],
+   [
+    2321,
+    2
+   ]
+  ],
+  "src": "forever-verified"
+ },
+ {
+  "prof": "Leatherworking",
+  "out": 6709,
+  "made": 1,
+  "skill": 65,
+  "reag": [
+   [
+    2318,
+    6
+   ],
+   [
+    4231,
+    1
+   ],
+   [
+    2320,
+    4
+   ],
+   [
+    5498,
+    1
+   ]
+  ],
+  "src": "forever-verified"
+ },
+ {
+  "prof": "Leatherworking",
+  "out": 7358,
+  "made": 1,
+  "skill": 115,
+  "reag": [
+   [
+    2319,
+    10
+   ],
+   [
+    5373,
+    2
+   ],
+   [
+    2321,
+    2
+   ]
+  ],
+  "src": "forever-verified"
+ },
+ {
+  "prof": "Leatherworking",
+  "out": 5781,
+  "made": 1,
+  "skill": 70,
+  "reag": [
+   [
+    5784,
+    12
+   ],
+   [
+    4231,
+    1
+   ],
+   [
+    2318,
+    8
+   ],
+   [
+    2321,
+    1
+   ]
+  ],
+  "src": "forever-verified"
+ },
+ {
+  "prof": "Leatherworking",
+  "out": 7349,
+  "made": 1,
+  "skill": 110,
+  "reag": [
+   [
+    2319,
+    8
+   ],
+   [
+    3356,
+    4
+   ],
+   [
+    2321,
+    2
+   ]
+  ],
+  "src": "forever-verified"
+ },
+ {
+  "prof": "Leatherworking",
+  "out": 5965,
+  "made": 1,
+  "skill": 125,
+  "reag": [
+   [
+    4234,
+    14
+   ],
+   [
+    4305,
+    2
+   ],
+   [
+    4291,
+    2
+   ]
+  ],
+  "src": "forever-verified"
+ },
+ {
+  "prof": "Leatherworking",
+  "out": 252437,
+  "made": 1,
+  "skill": 80,
+  "reag": [
+   [
+    2313,
+    1
+   ],
+   [
+    10940,
+    2
+   ],
+   [
+    2454,
+    2
+   ]
+  ],
+  "src": "forever-verified"
+ },
+ {
+  "prof": "Leatherworking",
+  "out": 252436,
+  "made": 1,
+  "skill": 80,
+  "reag": [
+   [
+    2313,
+    1
+   ],
+   [
+    10940,
+    2
+   ],
+   [
+    2455,
+    2
+   ]
+  ],
+  "src": "forever-verified"
+ }
+]

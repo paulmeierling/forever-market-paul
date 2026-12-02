@@ -1,0 +1,44 @@
+# forever-market settings. Secrets go in config.local.toml (not committed).
+
+ruleset = 1                      # 1 = PvP (US/EU)
+auction_buyout_is_total = true   # check against an in-game price after the first scan
+keep_hourly_days = 21
+
+# Your houses. IDs: 110 = PvP Alliance (community-documented). Horde/Blackwater are a guess
+# from the numbering; `python -m fm check` prints the real list.
+# cut = AH cut on sale; reach = whether you can buy/sell there (Horde needs a Horde character).
+[houses.alliance]
+id = 110
+cut = 0.05
+reach = true
+
+[houses.horde]
+id = 113
+cut = 0.05
+reach = false
+
+[houses.blackwater]
+id = 116
+cut = 0.15
+reach = true
+
+[routes]
+"alliance>blackwater" = "fly to Booty Bay"
+"blackwater>alliance" = "buy in Booty Bay, mail to yourself"
+
+# money management
+bankroll_copper = 300000         # 30g; update as you grow
+max_share_per_idea = 0.15
+min_profit_copper = 300          # skip ideas under 3s
+min_roi = 0.15
+max_hold_days = 3
+sales_haircut = 0.6              # vanished listings include cancellations; count 60% as sales
+qty_cap_no_history = 3
+mover_threshold = 0.25
+
+[professions]
+Leatherworking = 142
+"First Aid" = 172
+
+[git]
+push = false                     # set true once the repo has a remote

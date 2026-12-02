@@ -1,0 +1,7 @@
+config.local.toml
+data/state/
+data/hourly/
+data/meta.json
+data/scan.log
+__pycache__/
+*.tmp
