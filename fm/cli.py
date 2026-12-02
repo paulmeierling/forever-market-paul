@@ -10,7 +10,7 @@
 import gzip, json, os, subprocess, sys, time, tomllib
 from datetime import datetime, timezone
 
-from . import report, snapshot
+from . import account, report, snapshot
 from .blizzard import ApiError, Blizzard
 from .signals import Engine
 from .store import Store, day
@@ -29,7 +29,8 @@ def load_config():
         path = os.path.join(CODE, name)
         if os.path.exists(path):
             with open(path, 'rb') as f:
-                _merge(cfg, tomllib.load(f))
+                text = f.read().decode('utf-8-sig')      # PowerShell writes a byte-order mark
+            _merge(cfg, tomllib.loads(text))
     env = {'client_id': os.environ.get('BLIZZARD_CLIENT_ID'), 'client_secret': os.environ.get('BLIZZARD_CLIENT_SECRET')}
     cfg.setdefault('api', {}).update({k: v for k, v in env.items() if v})
     return cfg
@@ -141,14 +142,69 @@ def build_report(cfg, now=None, cur=None, lst_all=None):
             if raw:
                 lst_all[name] = snapshot.listings(raw.get('a'), raw.get('c'), cfg.get('auction_buyout_is_total', True))
                 cur[name] = snapshot.summarise(lst_all[name])
+    # your account (from the addon's saved file): bankroll, skills, holdings, trades, gold
+    acct = None
+    try:
+        acct = account.load(cfg)
+    except Exception as e:                  # a half-written file while the game saves: try again next hour
+        log(f'account: could not read saved variables ({e})')
+    run_cfg = dict(cfg)
+    if acct:
+        account.store(os.path.join(ROOT, 'data'), acct)
+        if cfg.get('bankroll_from_gold', True) and acct['gold']:
+            run_cfg['bankroll_copper'] = acct['gold']
+        profs = dict(cfg.get('professions', {}))
+        for prof, rank in acct['skills'].items():
+            if prof in profs or prof in ('Leatherworking', 'Tailoring', 'Blacksmithing', 'Alchemy', 'Engineering', 'Enchanting',
+                                         'Cooking', 'First Aid', 'Jewelcrafting', 'Inscription'):
+                profs[prof] = rank
+        run_cfg['professions'] = profs
+        run_cfg['_known_outputs'] = acct['known_outputs']
+        for i, n in acct['names'].items():
+            items.setdefault(str(i), {})['n'] = items.get(str(i), {}).get('n') or n
     hist = {name: st.hourly(h['id'], 14, now) for name, h in cfg['houses'].items()}
-    eng = Engine(cfg, items, recipes)
+    eng = Engine(run_cfg, items, recipes)
     ideas, movers = eng.build(now, cur, lst_all, hist)
+    prices, unnamed = price_table(eng, cur, ideas, acct, items)
     hours = max((len({r['ts'] for rows in hh.values() for r in rows}) for hh in hist.values()), default=0)
     meta = {'ts': now, 'listings': {h: len(v) for h, v in lst_all.items()}, 'history_hours': hours,
-            'bankroll': cfg.get('bankroll_copper', 0), 'max_cost': eng.max_cost}
-    report.write_all(ROOT, ideas, movers, meta, cfg.get('addon_dir'))
-    log(f'report: {len(ideas)} ideas, {len(movers)} movers')
+            'bankroll': run_cfg.get('bankroll_copper', 0), 'max_cost': eng.max_cost,
+            'reach_horde': cfg['houses'].get('horde', {}).get('reach', False), 'unnamed': unnamed[:300]}
+    extra = {}
+    if acct:
+        trades = account.all_trades(os.path.join(ROOT, 'data'))
+        extra['pnl.md'] = account.pnl_markdown(trades, account.gold_history(os.path.join(ROOT, 'data')), report.money, now)
+        extra['sensecheck.md'] = account.spotchecks(os.path.join(ROOT, 'data'), acct, cfg['houses'], st, report.money)
+    report.write_all(ROOT, ideas, movers, meta, cfg.get('addon_dir'), prices, extra)
+    log(f'report: {len(ideas)} ideas, {len(movers)} movers, {len(prices)} prices' + (f", {len(acct['trades'])} trades in the addon" if acct else ''))
+
+
+def price_table(eng, cur, ideas, acct, items, top_n=400):
+    """Fair value, cheapest listing and sold/day per house for the items the addon needs to show."""
+    want = {i['item'] for i in ideas[:80]}
+    for i in ideas[:80]:
+        want.update(i.get('reagents') or [])
+    if acct:
+        want.update(acct['held']); want.update(acct['lots'])
+    for h, stats in eng.stats.items():
+        ranked = sorted(((st.get('spd') or 0, k) for k, st in stats.items() if st and ':' not in k), reverse=True)[:top_n]
+        want.update(int(k) for _, k in ranked)
+    from .signals import reference
+    out = {}
+    for item in want:
+        k = str(item)
+        per = {}
+        for h in eng.houses:
+            s = cur.get(h, {}).get(k)
+            st = eng.stats.get(h, {}).get(k)
+            ref, _ = reference(st, s)
+            if ref or s:
+                per[h] = {x: y for x, y in (('f', round(ref) if ref else None), ('m', round(s['min']) if s else None),
+                                            ('s', round(st['spd'], 1) if st and st.get('spd') else None)) if y is not None}
+        if per:
+            out[item] = per
+    unnamed = sorted(i for i in set(out) | {i['item'] for i in ideas} if not (items.get(str(i)) or {}).get('n'))
+    return out, unnamed
 
 
 def cmd_sync(cfg):

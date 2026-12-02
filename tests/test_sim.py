@@ -78,6 +78,9 @@ def main():
     api = FakeApi(m)
     cfg = cli.load_config()
     cfg['houses']['horde']['reach'] = True       # exercise all routes in the test
+    sv = os.path.join(HERE, 'mock', 'ForeverMarket_test_SV.lua')
+    if os.path.exists(sv):
+        cfg['saved_variables'] = sv
     cli.client = lambda c: api
     for k in range(72):
         api.k = k
@@ -102,6 +105,11 @@ def main():
     lua = open(os.path.join(TMP, 'reports', 'TradePlan.lua')).read()
     assert lua.startswith('-- generated') and 'ForeverTradePlan' in lua
     print('history hours:', rep['meta']['history_hours'], '| movers:', len(rep['movers']), '| daily files:', daily)
+    if cfg.get('saved_variables'):
+        for name in ('pnl.md', 'sensecheck.md'):
+            assert os.path.exists(os.path.join(TMP, 'reports', name)), name
+        print(open(os.path.join(TMP, 'reports', 'pnl.md')).read()[:1400])
+        assert os.path.exists(os.path.join(TMP, 'data', 'account', 'trades.csv'))
     print('OK', TMP)
 
 

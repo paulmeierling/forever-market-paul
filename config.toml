@@ -42,3 +42,7 @@ Leatherworking = 142
 
 [git]
 push = false                     # set true once the repo has a remote
+
+# your game files (Windows paths; set in config.local.toml if different)
+bankroll_from_gold = true        # size ideas from the gold the addon reports
+craft_known_only = false         # true: only crafts whose recipe a character knows

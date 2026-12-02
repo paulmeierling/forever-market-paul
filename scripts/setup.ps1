@@ -21,9 +21,13 @@ $local = Join-Path $repo 'config.local.toml'
 if (-not (Test-Path $local)) {
     $id = Read-Host 'Blizzard API client ID'
     $secret = Read-Host 'Blizzard API client secret'
-    $addon = "C:\Program Files (x86)\World of Warcraft\_forever_\Interface\AddOns\ForeverItemExport"
+    $wow = "C:\Program Files (x86)\World of Warcraft\_forever_"
+    $addon = "$wow\Interface\AddOns\ForeverMarket"
+    $acct = Get-ChildItem "$wow\WTF\Account" -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -ne 'SavedVariables' } | Select-Object -First 1
+    $sv = if ($acct) { "$($acct.FullName)\SavedVariables\ForeverMarket.lua" } else { '' }
     @"
 addon_dir = '$addon'
+saved_variables = '$sv'
 
 [api]
 client_id = '$id'

@@ -65,6 +65,7 @@ class Engine:
     def build(self, now, cur, listings, hist):
         """cur[house] = summary; listings[house] = list; hist[house] = {key: rows}."""
         stats = {h: {k: key_stats(rows, now, self.haircut) for k, rows in hist.get(h, {}).items()} for h in self.houses}
+        self.stats = stats
         books = {h: self._books(listings.get(h, [])) for h in self.houses}
         ideas = []
         for h in self.houses:
@@ -187,7 +188,10 @@ class Engine:
     def crafts(self, h, cur, books, stats):
         out = []
         profs = self.cfg.get('professions', {})          # {'Leatherworking': 142}
+        known = self.cfg.get('_known_outputs') if self.cfg.get('craft_known_only') else None
         for r in self.recipes:
+            if known and r['out'] not in known:
+                continue
             skill = profs.get(r['prof'])
             if skill is None or (r.get('skill') or 0) > skill + self.cfg.get('craft_skill_lookahead', 0):
                 continue
@@ -229,7 +233,7 @@ class Engine:
                         'spd': round(spd, 1) if spd else None,
                         'score': round(profit * n_craft * (min(1, spd * self.hold / n_craft) if spd else .3) / (1 + vol)),
                         'confidence': 'history' if src == 'history' else 'thin', 'why': '; '.join(parts),
-                        'prof': r['prof'], 'recipe_src': r.get('src')})
+                        'prof': r['prof'], 'recipe_src': r.get('src'), 'reagents': [rid for rid, _ in r['reag']]})
         return out
 
     # movers: information, not trades --------------------------------------------

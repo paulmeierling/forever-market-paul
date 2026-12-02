@@ -5,3 +5,4 @@ data/meta.json
 data/scan.log
 __pycache__/
 *.tmp
+tests/mock/ForeverMarket_test_SV.lua
