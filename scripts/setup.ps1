@@ -33,8 +33,16 @@ saved_variables = '$sv'
 client_id = '$id'
 client_secret = '$secret'
 region = 'us'
+
+[git]
+push = true
 "@ | Set-Content -Encoding UTF8 $local
     Write-Host "Saved $local"
+}
+
+# git identity for the hourly commits (this repo only)
+if (Get-Command git -ErrorAction SilentlyContinue) {
+    if (-not (git config user.email)) { git config user.email "forever-market@localhost"; git config user.name "forever-market" }
 }
 
 # 3. Test the API and list houses ---------------------------------------------
