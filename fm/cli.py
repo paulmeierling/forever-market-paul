@@ -3,6 +3,7 @@
   python -m fm check        test credentials, list rulesets and your ruleset's houses
   python -m fm scan         fetch every configured house, store history, rebuild the report
   python -m fm report       rebuild the report from stored history (no API calls)
+  python -m fm probe [ids]  show items in every house of every ruleset (maps houses to the game)
   python -m fm recipes     pull Forever recipes for your professions from the API (once, slow)
   python -m fm sync         commit data/daily, data/latest and reports to git and push
   python -m fm hourly       scan + sync (what the scheduled task runs)
@@ -83,6 +84,37 @@ def cmd_check(cfg):
     for h in idx.get('auctions', []):
         print(f"  {h.get('id'):>4}  {h.get('name')}")
     print('\nConfigured houses:', {k: v['id'] for k, v in cfg['houses'].items()})
+
+
+def cmd_probe(cfg, ids):
+    """Show the given items' commodity and item listings in every house of every ruleset, to map houses to the game."""
+    b = client(cfg)
+    seen = set()
+    for rid in (1, 2, 3, 15):
+        try:
+            idx = b.houses(rid)
+        except ApiError as e:
+            print(f'ruleset {rid}: {e}'); continue
+        for h in idx.get('auctions', []):
+            hid = h.get('id')
+            for kind, fetch in (('commodities', b.commodities), ('items', b.auctions)):
+                try:
+                    data, lm = fetch(rid, hid)
+                except ApiError as e:
+                    print(f'  ruleset {rid} house {hid} {kind}: {e.status}'); continue
+                rows = (data or {}).get('auctions') or []
+                sig = (kind, len(rows), lm)
+                dup = ' (same as an earlier house)' if sig in seen else ''
+                seen.add(sig)
+                for i in ids:
+                    mine = [r for r in rows if r['item']['id'] == i]
+                    if mine:
+                        units = lambda r: r.get('unit_price') or (r.get('buyout') or 0) / (r.get('quantity') or 1)
+                        mine.sort(key=units)
+                        print(f"ruleset {rid:>2} house {hid:>4} {h.get('name', '')[:28]:28} {kind:11} item {i}: "
+                              f"{sum(r.get('quantity', 1) for r in mine):>6} units, cheapest {units(mine[0]):.0f}c "
+                              f"x{mine[0].get('quantity', 1)}, next {[round(units(r)) for r in mine[1:4]]}{dup}  [{lm}]")
+            sys.stdout.flush()
 
 
 def cmd_scan(cfg):
@@ -298,6 +330,8 @@ def _main(cmd, argv):
         cmd_scan(cfg)
     elif cmd == 'report':
         build_report(cfg)
+    elif cmd == 'probe':
+        cmd_probe(cfg, [int(x) for x in argv[1:]] or [279968, 2452])
     elif cmd == 'recipes':
         rs = client(cfg).recipes(set(cfg.get('professions', {})), log)
         with open(os.path.join(CODE, 'data', 'static', 'recipes_api.json'), 'w', encoding='utf8') as f:
