@@ -38,6 +38,7 @@ mover_threshold = 0.25
 require_history = true          # gaps/flips/crafts only once sales have been observed (~1 day)
 gap_min_sold_per_day = 0.5
 flip_min_listings = 8
+sales_valid_from = 1796443200     # 2026-12-04 23:00 UTC: earlier sales came from a broken estimator
 
 [professions]
 Leatherworking = 142

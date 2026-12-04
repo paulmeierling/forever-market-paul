@@ -10,17 +10,16 @@ DAY = 86400
 
 
 # ---------------------------------------------------------------- stats ---
-SALES_VALID_FROM = 0 if __import__("os").environ.get("FM_NOW") else 1796443200      # 2026-12-04 23:00 UTC: sales counted before this used a broken estimator
 
 
-def key_stats(rows, now, sales_haircut):
+def key_stats(rows, now, sales_haircut, sales_from=0):
     """rows: hourly history rows for one key in one house."""
     if not rows:
         return None
     last7 = [r for r in rows if r['ts'] >= now - 7 * DAY and r['p25'] is not None]
     last3 = [r for r in rows if r['ts'] >= now - 3 * DAY and r['p25'] is not None]
     allp = [r for r in rows if r['p25'] is not None]
-    srows = [r for r in rows if r['ts'] >= SALES_VALID_FROM]
+    srows = [r for r in rows if r['ts'] >= sales_from]
     span_h = max(1.0, (srows[-1]['ts'] - srows[0]['ts']) / 3600 + 1) if srows else 0
     sold = sum((r['sold_qty'] or 0) for r in srows)
     st = {
@@ -68,7 +67,8 @@ class Engine:
 
     def build(self, now, cur, listings, hist):
         """cur[house] = summary; listings[house] = list; hist[house] = {key: rows}."""
-        stats = {h: {k: key_stats(rows, now, self.haircut) for k, rows in hist.get(h, {}).items()} for h in self.houses}
+        sf = self.cfg.get('sales_valid_from', 0)
+        stats = {h: {k: key_stats(rows, now, self.haircut, sf) for k, rows in hist.get(h, {}).items()} for h in self.houses}
         self.stats = stats
         books = {h: self._books(listings.get(h, [])) for h in self.houses}
         ideas = []

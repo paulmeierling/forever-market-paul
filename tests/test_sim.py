@@ -81,6 +81,7 @@ def main():
     api = FakeApi(m)
     cfg = cli.load_config()
     cfg['houses']['horde']['reach'] = True       # exercise all routes in the test
+    cfg['sales_valid_from'] = 0
     sv = os.path.join(HERE, 'mock', 'ForeverMarket_test_SV.lua')
     if os.path.exists(sv):
         cfg['saved_variables'] = sv

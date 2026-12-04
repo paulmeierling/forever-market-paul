@@ -76,28 +76,34 @@ def infer_sales(prev, cur, max_gap_s=2.5 * 3600):
     if not prev or not cur or cur['ts'] - prev['ts'] > max_gap_s:
         return {}
     now = cur['listings']
-    # Commodity listings are re-issued with new IDs every snapshot, so IDs can't be followed. For those,
-    # count only the net drop in units listed (a lower bound: new listings hide sales).
+    # Commodity listings are re-issued with new IDs every snapshot, so IDs can't be followed. Instead compare
+    # units at each price level in the cheap end of the market (up to the old 25th percentile): units gone from
+    # a level were bought (or reposted cheaper, which the sales haircut allows for).
     commod = {v[0] for v in now.values() if len(v) > 4 and v[4] == 'c'} | \
              {v[0] for v in prev['listings'].values() if len(v) > 4 and v[4] == 'c'}
-    pq, cq, pv = defaultdict(int), defaultdict(int), defaultdict(list)
+    pl, cl = defaultdict(lambda: defaultdict(int)), defaultdict(lambda: defaultdict(int))
     for v in prev['listings'].values():
         if v[0] in commod and v[2] is not None:
-            pq[v[0]] += v[1]; pv[v[0]].append((v[2], v[1]))
+            pl[v[0]][v[2]] += v[1]
     for v in now.values():
-        if v[0] in commod:
-            cq[v[0]] += v[1]
-    for key in commod:
-        d = pq[key] - cq[key]
-        if d > 0:
-            lv = sorted(pv[key])          # the cheapest units are the ones that go first
-            left, val = d, 0
-            for u, q in lv:
-                t = min(q, left); val += t * u; left -= t
-                if left <= 0:
-                    break
-            sold[key][0] += d
-            sold[key][1] += val
+        if v[0] in commod and v[2] is not None:
+            cl[v[0]][v[2]] += v[1]
+    for key, levels in pl.items():
+        lv = sorted(levels.items())
+        total = sum(q for _, q in lv)
+        run, cap = 0, None
+        for u, q in lv:                      # old 25th percentile by quantity
+            run += q
+            if run >= total * 0.25:
+                cap = u
+                break
+        for u, q in lv:
+            if u > cap:
+                break
+            d = q - cl[key].get(u, 0)
+            if d > 0:
+                sold[key][0] += d
+                sold[key][1] += d * u
     for aid, v in prev['listings'].items():
         key, qty, unit, tl = v[:4]
         if unit is None or key in commod:
