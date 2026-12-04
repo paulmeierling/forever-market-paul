@@ -76,8 +76,31 @@ def infer_sales(prev, cur, max_gap_s=2.5 * 3600):
     if not prev or not cur or cur['ts'] - prev['ts'] > max_gap_s:
         return {}
     now = cur['listings']
-    for aid, (key, qty, unit, tl) in prev['listings'].items():
-        if unit is None:
+    # Commodity listings are re-issued with new IDs every snapshot, so IDs can't be followed. For those,
+    # count only the net drop in units listed (a lower bound: new listings hide sales).
+    commod = {v[0] for v in now.values() if len(v) > 4 and v[4] == 'c'} | \
+             {v[0] for v in prev['listings'].values() if len(v) > 4 and v[4] == 'c'}
+    pq, cq, pv = defaultdict(int), defaultdict(int), defaultdict(list)
+    for v in prev['listings'].values():
+        if v[0] in commod and v[2] is not None:
+            pq[v[0]] += v[1]; pv[v[0]].append((v[2], v[1]))
+    for v in now.values():
+        if v[0] in commod:
+            cq[v[0]] += v[1]
+    for key in commod:
+        d = pq[key] - cq[key]
+        if d > 0:
+            lv = sorted(pv[key])          # the cheapest units are the ones that go first
+            left, val = d, 0
+            for u, q in lv:
+                t = min(q, left); val += t * u; left -= t
+                if left <= 0:
+                    break
+            sold[key][0] += d
+            sold[key][1] += val
+    for aid, v in prev['listings'].items():
+        key, qty, unit, tl = v[:4]
+        if unit is None or key in commod:
             continue
         c = now.get(aid)
         if c is None:
@@ -92,4 +115,5 @@ def infer_sales(prev, cur, max_gap_s=2.5 * 3600):
 
 
 def state(ts, lst):
-    return {'ts': ts, 'listings': {str(l['id']): [l['key'], l['qty'], l['unit'], l['tl']] for l in lst}}
+    return {'ts': ts, 'listings': {str(l['id']): [l['key'], l['qty'], l['unit'], l['tl'], 'c' if l['kind'] == 'commodity' else 'i']
+                                   for l in lst}}

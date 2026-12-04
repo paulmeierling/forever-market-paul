@@ -10,6 +10,9 @@ DAY = 86400
 
 
 # ---------------------------------------------------------------- stats ---
+SALES_VALID_FROM = 0 if __import__("os").environ.get("FM_NOW") else 1796443200      # 2026-12-04 23:00 UTC: sales counted before this used a broken estimator
+
+
 def key_stats(rows, now, sales_haircut):
     """rows: hourly history rows for one key in one house."""
     if not rows:
@@ -17,8 +20,9 @@ def key_stats(rows, now, sales_haircut):
     last7 = [r for r in rows if r['ts'] >= now - 7 * DAY and r['p25'] is not None]
     last3 = [r for r in rows if r['ts'] >= now - 3 * DAY and r['p25'] is not None]
     allp = [r for r in rows if r['p25'] is not None]
-    span_h = max(1.0, (rows[-1]['ts'] - rows[0]['ts']) / 3600 + 1)
-    sold = sum((r['sold_qty'] or 0) for r in rows)
+    srows = [r for r in rows if r['ts'] >= SALES_VALID_FROM]
+    span_h = max(1.0, (srows[-1]['ts'] - srows[0]['ts']) / 3600 + 1) if srows else 0
+    sold = sum((r['sold_qty'] or 0) for r in srows)
     st = {
         'obs': len(allp),
         'hours': span_h,
@@ -162,6 +166,11 @@ class Engine:
             ref, src = reference(st, s)
             if not ref or src != 'history':
                 continue   # same-house flips need history; a snapshot alone just echoes itself
+            if s['n'] < self.cfg.get('flip_min_listings', 8):
+                continue   # a handful of listings: the 'fair value' is just someone's asking price
+            meta = self.items.get(str(s['item'])) or {}
+            if meta.get('s') and ref > 40 * meta['s'] and ref > 50000:
+                continue   # far above vendor value on a thin item: troll pricing
             # target: fair value, but not above the next real listing after what we buy
             idea = self._flip('flip', s['item'], key, books.get(key, []), h, h, ref * 0.97, st,
                               f'fair value {ref:.0f}c (median of 25th pct), cheapest {s["min"]:.0f}c')

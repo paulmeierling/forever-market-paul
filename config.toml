@@ -37,6 +37,7 @@ qty_cap_no_history = 3
 mover_threshold = 0.25
 require_history = true          # gaps/flips/crafts only once sales have been observed (~1 day)
 gap_min_sold_per_day = 0.5
+flip_min_listings = 8
 
 [professions]
 Leatherworking = 142
