@@ -1,52 +1,17 @@
 {
  "meta": {
-  "ts": 1796358002,
+  "ts": 1796361602,
   "listings": {
-   "alliance": 276660,
-   "horde": 302351,
-   "blackwater": 43657
+   "alliance": 283886,
+   "horde": 310162,
+   "blackwater": 44412
   },
-  "history_hours": 3,
+  "history_hours": 4,
   "bankroll": 307951,
   "max_cost": 46192.65,
   "reach_horde": false,
   "unnamed": []
  },
- "ideas": [
-  {
-   "type": "vendor",
-   "item": 5530,
-   "key": "5530",
-   "buy_house": "alliance",
-   "sell_house": "vendor",
-   "qty": 419,
-   "buy_max": 110,
-   "cost": 46193,
-   "target": 125,
-   "profit": 6299,
-   "days": 0,
-   "score": 12598,
-   "confidence": "certain",
-   "why": "3 listing(s) up to 110c, vendor pays 125c",
-   "name": "Blinding Powder"
-  },
-  {
-   "type": "vendor",
-   "item": 6362,
-   "key": "6362",
-   "buy_house": "blackwater",
-   "sell_house": "vendor",
-   "qty": 185,
-   "buy_max": 3,
-   "cost": 391,
-   "target": 4,
-   "profit": 349,
-   "days": 0,
-   "score": 698,
-   "confidence": "certain",
-   "why": "12 listing(s) up to 3c, vendor pays 4c",
-   "name": "Raw Rockscale Cod"
-  }
- ],
+ "ideas": [],
  "movers": []
 }

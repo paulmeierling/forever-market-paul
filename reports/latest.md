@@ -1,13 +1,10 @@
-# Forever market ideas, 2026-12-04 04:20 UTC
+# Forever market ideas, 2026-12-04 05:20 UTC
 
-Houses: alliance (276660 listings), horde (302351 listings), blackwater (43657 listings). History: 3 hours. Bankroll 30g79s51c, max 4g61s93c per idea.
+Houses: alliance (283886 listings), horde (310162 listings), blackwater (44412 listings). History: 4 hours. Bankroll 30g79s51c, max 4g61s93c per idea.
 
 ## Vendor floor (buy and sell to a vendor, certain)
 
-| Item | Buy | Qty | Max unit | Cost | Sell | Target | Profit | Days | Sold/day | Conf | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| Blinding Powder | alliance | 419 | 1s10c | 4g61s93c | vendor | 1s25c | **62s99c** | - | - | certain | 3 listing(s) up to 110c, vendor pays 125c |
-| Raw Rockscale Cod | blackwater | 185 | 03c | 3s91c | vendor | 04c | **3s49c** | - | - | certain | 12 listing(s) up to 3c, vendor pays 4c |
+None right now.
 
 ## House gaps (buy in one AH, sell in another)
 
