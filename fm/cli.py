@@ -162,9 +162,16 @@ def build_report(cfg, now=None, cur=None, lst_all=None):
         run_cfg['_known_outputs'] = acct['known_outputs']
         for i, n in acct['names'].items():
             items.setdefault(str(i), {})['n'] = items.get(str(i), {}).get('n') or n
+        for i, sp in acct['sell'].items():           # vendor prices read in game are the truth
+            items.setdefault(str(i), {})['s'] = sp
+            items[str(i)]['s_ok'] = True
     hist = {name: st.hourly(h['id'], 14, now) for name, h in cfg['houses'].items()}
     eng = Engine(run_cfg, items, recipes)
     ideas, movers = eng.build(now, cur, lst_all, hist)
+    # vendor-floor ideas rest on the vendor price: confirm each one against Forever's own item data
+    if verify_sell_prices(cfg, items, [i['item'] for i in ideas if i['type'] == 'vendor']):
+        ideas, movers = eng.build(now, cur, lst_all, hist)
+    ideas = [i for i in ideas if i['type'] != 'vendor' or (items.get(str(i['item'])) or {}).get('s_ok')]
     prices, unnamed = price_table(eng, cur, ideas, acct, items)
     hours = max((len({r['ts'] for rows in hh.values() for r in rows}) for hh in hist.values()), default=0)
     meta = {'ts': now, 'listings': {h: len(v) for h, v in lst_all.items()}, 'history_hours': hours,
@@ -177,6 +184,37 @@ def build_report(cfg, now=None, cur=None, lst_all=None):
         extra['sensecheck.md'] = account.spotchecks(os.path.join(ROOT, 'data'), acct, cfg['houses'], st, report.money)
     report.write_all(ROOT, ideas, movers, meta, cfg.get('addon_dir'), prices, extra)
     log(f'report: {len(ideas)} ideas, {len(movers)} movers, {len(prices)} prices' + (f", {len(acct['trades'])} trades in the addon" if acct else ''))
+
+
+def verify_sell_prices(cfg, items, ids):
+    """Look up sell prices in the Forever API (cached). Returns True if any price changed."""
+    path = os.path.join(CODE, 'data', 'static', 'sell_prices.json')
+    cache = {}
+    if os.path.exists(path):
+        with open(path, encoding='utf8') as f:
+            cache = json.load(f)
+    todo = [i for i in dict.fromkeys(ids) if str(i) not in cache and not (items.get(str(i)) or {}).get('s_ok')]
+    if todo and cfg.get('api', {}).get('client_secret'):
+        b = client(cfg)
+        for i in todo[:200]:
+            try:
+                d = b.item(i)
+                cache[str(i)] = d.get('sell_price')
+            except ApiError as e:
+                cache[str(i)] = None if e.status == 404 else cache.get(str(i))
+        with open(path, 'w', encoding='utf8') as f:
+            json.dump(cache, f)
+    changed = False
+    for k, sp in cache.items():
+        it = items.setdefault(k, {})
+        if it.get('s_ok'):
+            continue                        # the addon already read it in game
+        if sp is None:
+            continue                        # unknown to the API: idea stays unconfirmed and is dropped
+        if it.get('s') != sp:
+            changed = True
+        it['s'], it['s_ok'] = sp, True
+    return changed
 
 
 def price_table(eng, cur, ideas, acct, items, top_n=400):

@@ -53,13 +53,14 @@ def load(cfg):
         lots[int(k)] = {'qty': q, 'cost': sum(l.get('q', 0) * l.get('unit', 0) for l in ls),
                         'oldest': min((l.get('at') or 0) for l in ls) if ls else None}
     names = {int(k): v.get('n') for k, v in (db.get('names') or {}).items() if isinstance(v, dict)}
+    sell = {int(k): v.get('s') for k, v in (db.get('names') or {}).items() if isinstance(v, dict) and v.get('s') is not None}
     trades = (db.get('book') or {}).get('trades') or []
     trades = trades if isinstance(trades, list) else list(trades.values())
     gpts = (db.get('gold') or {}).get('points') or []
     gdaily = (db.get('gold') or {}).get('daily') or {}
     spots = db.get('spot') or []
     return {'gold': gold, 'chars': {k: c.get('money') for k, c in chars.items()}, 'held': dict(held), 'skills': skills,
-            'known_outputs': known, 'lots': lots, 'names': names, 'trades': trades,
+            'known_outputs': known, 'lots': lots, 'names': names, 'sell': sell, 'trades': trades,
             'gold_points': gpts if isinstance(gpts, list) else list(gpts.values()), 'gold_daily': gdaily,
             'spots': spots if isinstance(spots, list) else list(spots.values()), 'errors': db.get('errors') or []}
 

@@ -72,6 +72,9 @@ class FakeApi:
     def commodities(self, rid, h, since=None):
         return self.cache[h][1], f'hour-{self.k}'
 
+    def item(self, item_id):          # Forever's item data: Heavy Leather vendors for 150c
+        return {'sell_price': 150 if item_id == 4234 else 0}
+
 
 def main():
     m = Market()
@@ -82,6 +85,9 @@ def main():
     if os.path.exists(sv):
         cfg['saved_variables'] = sv
     cli.client = lambda c: api
+    cfg.setdefault('api', {})['client_secret'] = 'test'
+    cli.CODE = TMP                            # keep the sell-price cache out of the repo
+    import shutil; shutil.copytree(os.path.join(os.path.dirname(HERE), 'data', 'static'), os.path.join(TMP, 'data', 'static'))
     for k in range(72):
         api.k = k
         for h in HOUSE_MULT:
