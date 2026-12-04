@@ -18,3 +18,15 @@ id,at,date,char,item,name,qty,cost,fees,proceeds,cut,profit,roi,hold_days,tag,ch
 17,1796349808,2026-12-04 02:03,Stab,4265,Heavy Armor Kit,3,0,0,1950,0,1950,,,own stock,vendor,blackwater,,1
 18,1796349812,2026-12-04 02:03,Stab,3827,Mana Potion,3,0,0,360,0,360,,,own stock,vendor,blackwater,,1
 19,1796349815,2026-12-04 02:03,Stab,4598,Goblin Fishing Pole,8,0,0,1696,0,1696,,,own stock,vendor,blackwater,,1
+20,1796350965,2026-12-04 02:22,Stab,2592,Wool Cloth,3,0,0,99,0,99,,,own stock,vendor,alliance,,1
+21,1796354384,2026-12-04 03:19,Stab,4461,Raptor Hide,4,0,0,832,0,832,,,own stock,vendor,alliance,,1
+22,1796354390,2026-12-04 03:19,Stab,5113,Mark of the Syndicate,2,0,0,500,0,500,,,own stock,vendor,alliance,,1
+23,1796354390,2026-12-04 03:19,Stab,3784,Metal Stave,1,0,0,4208,0,4208,,,own stock,vendor,alliance,,1
+24,1796354390,2026-12-04 03:19,Stab,3792,Interlaced Belt,1,0,0,521,0,521,,,own stock,vendor,alliance,,1
+25,1796354599,2026-12-04 03:23,Stab,3731,Lion Meat,1,0,0,55,0,55,,,own stock,vendor,alliance,,1
+26,1796354603,2026-12-04 03:23,Stab,3827,Mana Potion,1,0,0,120,0,120,,,own stock,vendor,alliance,,1
+27,1796354604,2026-12-04 03:23,Stab,2290,Scroll of Intellect II,1,0,0,75,0,75,,,own stock,vendor,alliance,,1
+28,1796354607,2026-12-04 03:23,Stab,3703,Southshore Stout,1,0,0,36,0,36,,,own stock,vendor,alliance,,1
+29,1796354607,2026-12-04 03:23,Stab,1708,Sweet Nectar,2,0,0,100,0,100,,,own stock,vendor,alliance,,1
+30,1796354615,2026-12-04 03:23,Stab,2592,Wool Cloth,5,0,0,165,0,165,,,own stock,vendor,alliance,,1
+31,1796355500,2026-12-04 03:38,Stab,274092,Sharpened Cutlery,1,0,0,2761,0,2761,,,own stock,vendor,alliance,,1
