@@ -90,14 +90,14 @@ def cmd_probe(cfg, ids):
     """Show the given items' commodity and item listings in every house of every ruleset, to map houses to the game."""
     b = client(cfg)
     seen = set()
-    for rid in (1, 2, 3, 15):
+    for rid in (cfg.get('ruleset', 1),):   # every ruleset lists the same 15 houses
         try:
             idx = b.houses(rid)
         except ApiError as e:
             print(f'ruleset {rid}: {e}'); continue
         for h in idx.get('auctions', []):
             hid = h.get('id')
-            for kind, fetch in (('commodities', b.commodities), ('items', b.auctions)):
+            for kind, fetch in (('commodities', b.commodities),):
                 try:
                     data, lm = fetch(rid, hid)
                 except ApiError as e:
