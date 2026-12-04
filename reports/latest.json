@@ -1,17 +1,35 @@
 {
  "meta": {
-  "ts": 1796361602,
+  "ts": 1796365202,
   "listings": {
-   "alliance": 283886,
-   "horde": 310162,
-   "blackwater": 44412
+   "alliance": 285380,
+   "horde": 311874,
+   "blackwater": 44201
   },
-  "history_hours": 4,
+  "history_hours": 5,
   "bankroll": 307951,
   "max_cost": 46192.65,
   "reach_horde": false,
   "unnamed": []
  },
- "ideas": [],
+ "ideas": [
+  {
+   "type": "vendor",
+   "item": 15259,
+   "key": "15259:12722",
+   "buy_house": "blackwater",
+   "sell_house": "vendor",
+   "qty": 1,
+   "buy_max": 3050,
+   "cost": 3050,
+   "target": 3306,
+   "profit": 256,
+   "days": 0,
+   "score": 512,
+   "confidence": "certain",
+   "why": "1 listing(s) up to 3050c, vendor pays 3306c",
+   "name": "Hefty Battlehammer"
+  }
+ ],
  "movers": []
 }

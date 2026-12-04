@@ -1,10 +1,12 @@
-# Forever market ideas, 2026-12-04 05:20 UTC
+# Forever market ideas, 2026-12-04 06:20 UTC
 
-Houses: alliance (283886 listings), horde (310162 listings), blackwater (44412 listings). History: 4 hours. Bankroll 30g79s51c, max 4g61s93c per idea.
+Houses: alliance (285380 listings), horde (311874 listings), blackwater (44201 listings). History: 5 hours. Bankroll 30g79s51c, max 4g61s93c per idea.
 
 ## Vendor floor (buy and sell to a vendor, certain)
 
-None right now.
+| Item | Buy | Qty | Max unit | Cost | Sell | Target | Profit | Days | Sold/day | Conf | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Hefty Battlehammer | blackwater | 1 | 30s50c | 30s50c | vendor | 33s06c | **2s56c** | - | - | certain | 1 listing(s) up to 3050c, vendor pays 3306c |
 
 ## House gaps (buy in one AH, sell in another)
 
