@@ -108,18 +108,26 @@ class Engine:
 
     # vendor floor: listings priced under what a vendor pays -------------------
     def vendor_floor(self, h, lst):
-        out = []
+        acc = {}
         for l in lst:
             s = (self.items.get(str(l['item'])) or {}).get('s') or 0
             if l['unit'] is None or not s or l['unit'] >= s:
                 continue
-            prof = (s - l['unit']) * l['qty']
-            if prof < self.cfg.get('min_vendor_profit_copper', 50):
+            a = acc.setdefault(l['item'], {'qty': 0, 'cost': 0, 'max': 0, 'n': 0, 'key': l['key'], 's': s})
+            a['qty'] += l['qty']; a['cost'] += l['unit'] * l['qty']; a['max'] = max(a['max'], l['unit']); a['n'] += 1
+        out = []
+        for item, a in acc.items():
+            # stay inside the per-idea budget
+            prof = a['s'] * a['qty'] - a['cost']
+            if a['cost'] > self.max_cost:
+                scale = self.max_cost / a['cost']
+                a['qty'], a['cost'], prof = int(a['qty'] * scale), a['cost'] * scale, prof * scale
+            if a['qty'] < 1 or prof < self.cfg.get('min_vendor_profit_copper', 50):
                 continue
-            out.append({'type': 'vendor', 'item': l['item'], 'key': l['key'], 'buy_house': h, 'sell_house': 'vendor',
-                        'qty': l['qty'], 'buy_max': l['unit'], 'cost': l['unit'] * l['qty'], 'target': s,
-                        'profit': prof, 'days': 0, 'score': prof * 2, 'confidence': 'certain',
-                        'why': f'listed at {l["unit"]:.0f}c, vendor pays {s}c'})
+            out.append({'type': 'vendor', 'item': item, 'key': a['key'], 'buy_house': h, 'sell_house': 'vendor',
+                        'qty': a['qty'], 'buy_max': round(a['max']), 'cost': round(a['cost']), 'target': a['s'],
+                        'profit': round(prof), 'days': 0, 'score': round(prof * 2), 'confidence': 'certain',
+                        'why': f"{a['n']} listing(s) up to {a['max']:.0f}c, vendor pays {a['s']}c"})
         return out
 
     # same-house flips: buy below fair value, relist at fair value --------------
@@ -165,6 +173,8 @@ class Engine:
     def house_gaps(self, cur, books, stats):
         out = []
         reach = [h for h in self.houses if self.houses[h].get('reach', True)]
+        min_listings = self.cfg.get('gap_min_listings', 3)
+        min_spd = self.cfg.get('gap_min_sold_per_day', 0.5)
         for src in reach:
             for dst in reach:
                 if src == dst:
@@ -174,12 +184,25 @@ class Engine:
                     if not book:
                         continue
                     st = stats[dst].get(key)
-                    ref, srcref = reference(st, s_dst)
-                    # sell just under the current cheapest listing there, never above fair value
-                    target = min(ref, s_dst['min']) * 0.99 if ref else s_dst['min'] * 0.99
+                    has_hist = bool(st and st.get('ref7'))
+                    spd = st.get('spd') if st else None
+                    if has_hist:
+                        if not spd or spd < min_spd:
+                            continue        # it doesn't actually sell there
+                    elif self.cfg.get('require_history', True) or s_dst['n'] < min_listings:
+                        continue            # no sales seen yet: listings are only asking prices
+                    ref, _ = reference(st, s_dst)
+                    target = min(ref or s_dst['p25'], s_dst['min'] if has_hist else s_dst['p25']) * 0.99
+                    # sanity cap: no more than 3x what the item costs in the other houses
+                    others = [cur[h][key]['p25'] for h in self.houses if h != dst and key in cur.get(h, {})]
+                    if others:
+                        target = min(target, 3 * min(others))
                     idea = self._flip('gap', s_dst['item'], key, book, src, dst, target, st,
-                                      f'{dst} cheapest {s_dst["min"]:.0f}c, {src} from {book[0][0]:.0f}c')
+                                      f'{dst}: {s_dst["n"]} listed, 25th pct {s_dst["p25"]:.0f}c; {src} from {book[0][0]:.0f}c')
                     if idea:
+                        if not has_hist:
+                            idea['confidence'] = 'no sales data yet'
+                            idea['score'] = round(idea['score'] * 0.3)
                         idea['route'] = self.cfg.get('routes', {}).get(f'{src}>{dst}', 'carry it yourself')
                         out.append(idea)
         return out
@@ -204,8 +227,10 @@ class Engine:
                 continue
             st = stats.get(outk)
             ref, src = reference(st, s)
-            if not ref:
+            if not ref or (src != 'history' and self.cfg.get('require_history', True)):
                 continue
+            if self.cfg.get('require_history', True) and not (st and st.get('spd')):
+                continue                    # no evidence anyone buys it
             cost, missing, parts = 0, [], []
             for rid, n in r['reag']:
                 v = (self.items.get(str(rid)) or {}).get('v')
