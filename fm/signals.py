@@ -122,7 +122,7 @@ class Engine:
             if a['cost'] > self.max_cost:
                 scale = self.max_cost / a['cost']
                 a['qty'], a['cost'], prof = int(a['qty'] * scale), a['cost'] * scale, prof * scale
-            if a['qty'] < 1 or prof < self.cfg.get('min_vendor_profit_copper', 50):
+            if a['qty'] < 1 or prof < self.cfg.get('min_vendor_profit_copper', 50) or prof < a['cost'] * self.cfg.get('min_vendor_roi', 0.08):
                 continue
             out.append({'type': 'vendor', 'item': item, 'key': a['key'], 'buy_house': h, 'sell_house': 'vendor',
                         'qty': a['qty'], 'buy_max': round(a['max']), 'cost': round(a['cost']), 'target': a['s'],
