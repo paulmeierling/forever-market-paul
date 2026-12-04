@@ -212,7 +212,7 @@ def cmd_sync(cfg):
         return
     paths = ['data/daily', 'data/latest', 'reports']
     run = lambda *a: subprocess.run(['git', *a], cwd=CODE, capture_output=True, text=True)
-    run('add', *paths)
+    run('add', '--', *[p for p in paths + ['data/account'] if os.path.exists(os.path.join(CODE, p))])
     if run('diff', '--cached', '--quiet').returncode == 0:
         return
     run('commit', '-m', f'snapshot {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC')
@@ -220,9 +220,39 @@ def cmd_sync(cfg):
     log('git push ' + ('ok' if r.returncode == 0 else 'failed: ' + r.stderr.strip()[:200]))
 
 
+def self_update():
+    """Pull code fixes from GitHub before the hourly run; restart once if the code changed."""
+    git = lambda *a: subprocess.run(['git', *a], cwd=CODE, capture_output=True, text=True)
+    before = git('rev-parse', 'HEAD').stdout.strip()
+    r = git('pull', '--rebase', '--autostash', '-q')
+    if r.returncode != 0:
+        log('git pull failed: ' + (r.stderr or r.stdout).strip()[:300])
+        git('rebase', '--abort')
+        return False
+    after = git('rev-parse', 'HEAD').stdout.strip()
+    if after != before:
+        log(f'updated code {before[:7]} -> {after[:7]}')
+        return True
+    return False
+
+
 def main(argv=None):
     argv = argv or sys.argv[1:]
     cmd = argv[0] if argv else 'help'
+    try:
+        _main(cmd, argv)
+    except SystemExit:
+        raise
+    except Exception:
+        import traceback
+        log(f'ERROR in {cmd}:\n' + traceback.format_exc())
+        raise
+
+
+def _main(cmd, argv):
+    if cmd == 'hourly' and '--no-update' not in argv and load_config().get('git', {}).get('push', False):
+        if self_update():                    # new code: run it in a fresh process
+            sys.exit(subprocess.call([sys.executable, '-m', 'fm', 'hourly', '--no-update'], cwd=CODE))
     cfg = load_config()
     if cmd == 'check':
         cmd_check(cfg)

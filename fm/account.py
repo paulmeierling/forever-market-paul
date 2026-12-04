@@ -206,8 +206,10 @@ def spotchecks(root, acct, houses, store_obj, money):
                      'raw_first': raw.get('raw', raw.get('unit')), 'raw_first_qty': raw.get('qty')})
     path = os.path.join(root, 'account', 'spotchecks.csv')
     _append(path, SPOT_COLS, rows, key=lambda r: f"{r['at']}|{r['item']}|{r['house']}")
-    with open(path, encoding='utf8', newline='') as f:
-        allrows = [r for r in csv.DictReader(f) if r['ratio_min']]
+    allrows = []
+    if os.path.exists(path):
+        with open(path, encoding='utf8', newline='') as f:
+            allrows = [r for r in csv.DictReader(f) if r['ratio_min']]
     out = ['# Sense check: game vs API', '']
     if not allrows:
         return '\n'.join(out + ['No matched spot checks yet. Search a few items at the auction house, then /reload.']) + '\n'

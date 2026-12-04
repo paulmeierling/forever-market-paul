@@ -114,5 +114,8 @@ def write_all(root, ideas, movers, meta, addon_dir=None, prices=None, extra_repo
     with open(os.path.join(root, 'reports', 'TradePlan.lua'), 'w', encoding='utf8') as f:
         f.write(lua_text)
     if addon_dir and os.path.isdir(addon_dir):
-        with open(os.path.join(addon_dir, 'TradePlan.lua'), 'w', encoding='utf8') as f:
-            f.write(lua_text)
+        try:
+            with open(os.path.join(addon_dir, 'TradePlan.lua'), 'w', encoding='utf8') as f:
+                f.write(lua_text)
+        except OSError as e:               # e.g. no write permission under Program Files
+            raise RuntimeError(f'could not write TradePlan.lua into the addon folder: {e}') from e
