@@ -1,6 +1,6 @@
 # Trading P&L
 
-Updated 2026-12-05 12:20 UTC. A win is a sale above its cost plus fees (lost deposits, AH cut).
+Updated 2026-12-05 13:20 UTC. A win is a sale above its cost plus fees (lost deposits, AH cut).
 "Own stock" is items sold with no recorded cost (looted or bought before tracking) and is left out of the total.
 
 ## Last 7 days
