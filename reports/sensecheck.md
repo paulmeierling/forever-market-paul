@@ -1,10 +1,10 @@
 # Sense check: game vs API
 
-45 searches matched to an API snapshot within 90 minutes.
+51 searches matched to an API snapshot within 90 minutes.
 
 | Kind | House | Checks | Median game/API min | Within 5% | Stacks priced x qty? |
 |---|---|---|---|---|---|
-| commodity | alliance | 24 | 1.30 | 8% | no |
+| commodity | alliance | 30 | 1.25 | 13% | no |
 | item | alliance | 21 | 0.91 | 14% | no |
 
 Typical gap between your search and the nearest API snapshot: 8 minutes.
