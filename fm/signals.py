@@ -13,27 +13,32 @@ DAY = 86400
 
 
 def key_stats(rows, now, sales_haircut, sales_from=0):
-    """rows: hourly history rows for one key in one house."""
+    """rows: hourly history tuples (ts, n, qty, min, p25, sold) for one key in one house."""
     if not rows:
         return None
-    last7 = [r for r in rows if r['ts'] >= now - 7 * DAY and r['p25'] is not None]
-    last3 = [r for r in rows if r['ts'] >= now - 3 * DAY and r['p25'] is not None]
-    allp = [r for r in rows if r['p25'] is not None]
-    srows = [r for r in rows if r['ts'] >= sales_from]
-    span_h = max(1.0, (srows[-1]['ts'] - srows[0]['ts']) / 3600 + 1) if srows else 0
-    sold = sum((r['sold_qty'] or 0) for r in srows)
+    p7, p3, allp, daily = [], [], [], defaultdict(list)
+    sold, first_s, last_s = 0, None, None
+    for ts, n, qty, mn, p25, sq in rows:
+        if p25 is not None:
+            allp.append(p25)
+            daily[int(ts // DAY)].append(p25)
+            if ts >= now - 7 * DAY:
+                p7.append(p25)
+            if ts >= now - 3 * DAY:
+                p3.append(p25)
+        if ts >= sales_from:
+            sold += sq or 0
+            first_s = ts if first_s is None else first_s
+            last_s = ts
+    span_h = (last_s - first_s) / 3600 + 1 if first_s is not None else 0
     st = {
         'obs': len(allp),
         'hours': span_h,
-        'ref7': statistics.median([r['p25'] for r in last7]) if len(last7) >= 6 else None,
-        'ref3': statistics.median([r['p25'] for r in last3]) if len(last3) >= 6 else None,
-        'ref14': statistics.median([r['p25'] for r in allp]) if len(allp) >= 12 else None,
+        'ref7': statistics.median(p7) if len(p7) >= 6 else None,
+        'ref3': statistics.median(p3) if len(p3) >= 6 else None,
+        'ref14': statistics.median(allp) if len(allp) >= 12 else None,
         'spd': sold / (span_h / 24) * sales_haircut if span_h >= 12 else None,
     }
-    # volatility: coefficient of variation of daily medians of p25
-    daily = defaultdict(list)
-    for r in allp:
-        daily[int(r['ts'] // DAY)].append(r['p25'])
     dm = [statistics.median(v) for v in daily.values()]
     st['vol'] = (statistics.pstdev(dm) / statistics.mean(dm)) if len(dm) >= 3 and statistics.mean(dm) else 0.25
     return st

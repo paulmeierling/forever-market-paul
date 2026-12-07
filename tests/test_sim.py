@@ -51,7 +51,7 @@ class Market:
         self.post(h)
         if k == 71 and h == 110:   # planted: cheap belt + heavy leather under vendor price
             self.book[h].append({'id': self.next_id, 'item': 6468, 'qty': 1, 'unit': 11000, 'tl': 'VERY_LONG', 'commodity': False})
-            self.book[h].append({'id': self.next_id + 1, 'item': 4234, 'qty': 20, 'unit': 100, 'tl': 'VERY_LONG', 'commodity': True})
+            self.book[h].append({'id': self.next_id + 1, 'item': 4338, 'qty': 20, 'unit': 100, 'tl': 'VERY_LONG', 'commodity': True})
             self.next_id += 2
 
     def dumps(self, h):
@@ -73,7 +73,7 @@ class FakeApi:
         return self.cache[h][1], f'hour-{self.k}'
 
     def item(self, item_id):          # Forever's item data: Heavy Leather vendors for 150c
-        return {'sell_price': 150 if item_id == 4234 else 0}
+        return {'sell_price': 250 if item_id == 4338 else 0}
 
 
 def main():

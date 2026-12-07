@@ -50,6 +50,9 @@ local function makeTab(key, label, x)
   tabs[key] = b
 end
 makeTab("plan", "Plan", 10); makeTab("sell", "Sell", 96); makeTab("pnl", "P&L", 182); makeTab("gold", "Gold", 268)
+local scanBtn = CreateFrame("Button", nil, frame, "UIPanelButtonTemplate")
+scanBtn:SetSize(84, 22); scanBtn:SetPoint("TOPLEFT", 354, -32); scanBtn:SetText("Full scan")
+scanBtn:SetScript("OnClick", function() if FM.fullScan then FM.fullScan() end end)
 
 -- period selector for P&L
 local period = 30
@@ -255,6 +258,7 @@ function FM.refresh()
   if not frame:IsShown() then return end
   for k, b in pairs(tabs) do if k == current then b:LockHighlight() else b:UnlockHighlight() end end
   for _, b in ipairs(periodBtns) do b:SetShown(current == "pnl") end
+  scanBtn:SetShown(current == "plan")
   chart:SetShown(current == "gold")
   live:SetShown(current == "plan")
   local age = FM.planAgeText()

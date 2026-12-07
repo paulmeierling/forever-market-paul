@@ -123,7 +123,7 @@ local function onMoney()
       local posts = L().posts
       if d.itemID then
         posts[d.itemID] = posts[d.itemID] or {}
-        table.insert(posts[d.itemID], { dep = -delta, at = time(), unit = d.unitPrice, count = d.count })
+        table.insert(posts[d.itemID], { dep = -delta, at = time(), unit = d.unitPrice, count = d.count, name = d.name })
       end
     elseif p.kind == "ah_buy" and d then
       d.paid = -delta
@@ -169,15 +169,24 @@ local function itemIDFromLocation(loc)
     if ok then return id end
   end
 end
+local function rememberName(loc, id)
+  if not (loc and id and C_Item and C_Item.GetItemName) then return nil end
+  local ok, name = pcall(C_Item.GetItemName, loc)
+  if ok and name then FM.db().nameToID[name] = id end
+  return ok and name or nil
+end
+
 local function onPostCommodity(loc, duration, quantity, unitPrice)
   local id = itemIDFromLocation(loc)
+  rememberName(loc, id)
   expect("ah_post", event("ah_post", { itemID = id, count = quantity, unitPrice = unitPrice, duration = duration, commodity = true }))
 end
 local function onPostItem(loc, duration, quantity, bid, buyout)
   -- Forever: buyout passed to PostItem is per unit, even for stacks
   local id = itemIDFromLocation(loc)
+  local name = rememberName(loc, id)
   local q = (quantity and quantity > 0) and quantity or 1
-  expect("ah_post", event("ah_post", { itemID = id, count = q, unitPrice = buyout, bid = bid, duration = duration }))
+  expect("ah_post", event("ah_post", { itemID = id, name = name, count = q, unitPrice = buyout, bid = bid, duration = duration }))
 end
 local function onCancel(auctionID)
   local o = L().owned[tostring(auctionID)]
@@ -243,8 +252,21 @@ local function attachments(i)
   return list
 end
 
-local function bookInvoice(rec, sender)
+local function idForInvoice(rec)
   local id = FM.idForName(rec.item)
+  if id then return id end
+  local each = rec.price and rec.count and rec.count > 0 and rec.price / rec.count
+  for itemID, posts in pairs(L().posts) do         -- a listing of ours with this exact name, else this exact price
+    for _, p in ipairs(posts) do if p.name and p.name == rec.item then return itemID end end
+  end
+  for itemID, posts in pairs(L().posts) do
+    for _, p in ipairs(posts) do if each and p.unit and math.abs(p.unit - each) < 1 then return itemID end end
+  end
+end
+
+local function bookInvoice(rec, sender)
+  local id = idForInvoice(rec)
+  if id and rec.item then FM.db().nameToID[rec.item] = id end
   rec.itemID = id
   if rec.kind == "seller" and id then
     local cut = rec.ahCut or 0

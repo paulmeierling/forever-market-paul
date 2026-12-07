@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: ForeverMarket
 ## Notes: Trade plan at the auction house, trade book with wins and losses, gold history. Data from the forever-market pipeline.
-## Version: 2.0
+## Version: 2.1
 ## SavedVariables: ForeverMarketDB
 Core.lua
 TradePlan.lua
@@ -11,4 +11,5 @@ Book.lua
 Ledger.lua
 Gold.lua
 Spot.lua
+Scan.lua
 UI.lua

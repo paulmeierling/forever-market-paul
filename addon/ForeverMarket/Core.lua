@@ -2,7 +2,7 @@
 -- Everything is saved in WTF\Account\<account>\SavedVariables\ForeverMarket.lua on /reload or logout.
 
 FM = FM or {}
-local VERSION = 20
+local VERSION = 21
 
 local function say(msg) DEFAULT_CHAT_FRAME:AddMessage("|cff33ff99ForeverMarket:|r " .. tostring(msg)) end
 local function after(sec, fn) if C_Timer and C_Timer.After then C_Timer.After(sec, fn) else fn() end end
@@ -14,7 +14,7 @@ function FM.db()
   local d = ForeverMarketDB
   if (d.version or 0) < VERSION then d.errors = {} end
   d.version = VERSION
-  for _, k in ipairs({ "chars", "mail", "names", "nameToID", "errors", "settings", "spot", "gold" }) do d[k] = d[k] or {} end
+  for _, k in ipairs({ "chars", "mail", "names", "nameToID", "errors", "settings", "spot", "gold", "scans" }) do d[k] = d[k] or {} end
   d.ledger = d.ledger or {}
   d.ledger.cash, d.ledger.events, d.ledger.owned = d.ledger.cash or {}, d.ledger.events or {}, d.ledger.owned or {}
   d.book = d.book or {}
@@ -136,13 +136,14 @@ SlashCmdList.FOREVERMARKET = function(msg)
     local d = FM.db()
     local nl, nt = 0, #d.book.trades
     for _, lots in pairs(d.book.lots) do nl = nl + #lots end
-    say(("trades %d, open lots %d, gold points %d, spot checks %d, errors %d. Plan: %s."):format(
-      nt, nl, #(d.gold.points or {}), #d.spot, #d.errors, FM.planAgeText and FM.planAgeText() or "none"))
+    say(("trades %d, open lots %d, gold points %d, spot checks %d, full scans %d, errors %d. Plan: %s."):format(
+      nt, nl, #(d.gold.points or {}), #d.spot, #d.scans, #d.errors, FM.planAgeText and FM.planAgeText() or "none"))
+  elseif msg == "scan" then if FM.fullScan then FM.fullScan() end
   elseif msg == "auto" then
     local s = FM.db().settings; s.autoOpen = not s.autoOpen
     say("open with the auction house: " .. (s.autoOpen and "on" or "off"))
   else
-    say("/fm (window), /fm pnl, /fm gold, /fm status, /fm auto (toggle opening with the auction house)")
+    say("/fm (window), /fm scan (full AH snapshot), /fm pnl, /fm gold, /fm status, /fm auto (open with the AH)")
   end
 end
 

@@ -4,6 +4,7 @@ from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 
 HOURLY_COLS = ['ts', 'key', 'item', 'n', 'qty', 'min', 'p10', 'p25', 'p50', 'sold_qty', 'sold_val']
+TS, N, QTY, MIN, P25, SOLD = range(6)        # fields of the tuples Store.hourly returns
 DAILY_COLS = ['date', 'key', 'item', 'obs', 'min', 'p25', 'qty', 'n', 'sold_qty', 'sold_val']
 
 
@@ -59,24 +60,26 @@ class Store:
             f.write(buf.getvalue())
 
     def hourly(self, house, days=14, now=None):
-        """{key: [row dicts sorted by ts]} for the last `days` days."""
+        """{key: [(ts, n, qty, min, p25, sold_qty), ...] sorted by ts} for the last `days` days.
+        Tuples, not dicts: a week of three houses is millions of rows."""
         now = now or time.time()
+        cutoff = now - days * 86400
         out = defaultdict(list)
-        for d in range(days + 1):
+        num = lambda x: float(x) if x not in ('', None) else None
+        for d in range(days, -1, -1):
             path = os.path.join(self.root, 'hourly', str(house), f'{day(now - d * 86400)}.csv.gz')
             if not os.path.exists(path):
                 continue
             with gzip.open(path, 'rt', encoding='utf8') as f:
-                for r in csv.DictReader(f):
-                    if r['ts'] == 'ts':
+                for r in csv.reader(f):
+                    if not r or r[0] == 'ts':
                         continue
-                    ts = int(r['ts'])
-                    if ts < now - days * 86400:
+                    ts = int(r[0])
+                    if ts < cutoff:
                         continue
-                    out[r['key']].append({c: (float(r[c]) if r[c] not in ('', None) else None)
-                                          for c in HOURLY_COLS if c not in ('key',)} | {'key': r['key']})
+                    out[r[1]].append((ts, int(r[3]), int(r[4]), num(r[5]), num(r[7]), int(r[9] or 0)))
         for rows in out.values():
-            rows.sort(key=lambda r: r['ts'])
+            rows.sort()
         return out
 
     def prune_hourly(self, house, keep_days=21, now=None):

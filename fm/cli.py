@@ -11,7 +11,7 @@
 import gzip, json, os, subprocess, sys, time, tomllib
 from datetime import datetime, timezone
 
-from . import account, report, snapshot
+from . import account, align, report, snapshot, tsm
 from .blizzard import ApiError, Blizzard
 from .signals import Engine
 from .store import Store, day
@@ -158,6 +158,10 @@ def cmd_scan(cfg):
             meta['rolled'][str(hid)] = yday
         st.prune_hourly(hid, cfg.get('keep_hourly_days', 21), now)
     st.write_json(meta, 'meta.json')
+    try:
+        tsm.fetch(os.path.join(ROOT, 'data'), cfg.get('api', {}).get('region', 'us'), log=log)
+    except Exception as e:
+        log(f'TSM download failed: {e}')
     if cur:
         build_report(cfg, now, cur, lst_all)
     return bool(cur)
@@ -205,7 +209,7 @@ def build_report(cfg, now=None, cur=None, lst_all=None):
         ideas, movers = eng.build(now, cur, lst_all, hist)
     ideas = [i for i in ideas if i['type'] != 'vendor' or (items.get(str(i['item'])) or {}).get('s_ok')]
     prices, unnamed = price_table(eng, cur, ideas, acct, items)
-    hours = max((len({r['ts'] for rows in hh.values() for r in rows}) for hh in hist.values()), default=0)
+    hours = max((len({r[0] for rows in hh.values() for r in rows}) for hh in hist.values()), default=0)
     meta = {'ts': now, 'listings': {h: len(v) for h, v in lst_all.items()}, 'history_hours': hours,
             'bankroll': run_cfg.get('bankroll_copper', 0), 'max_cost': eng.max_cost,
             'reach_horde': cfg['houses'].get('horde', {}).get('reach', False), 'unnamed': unnamed[:300]}
@@ -213,7 +217,13 @@ def build_report(cfg, now=None, cur=None, lst_all=None):
     if acct:
         trades = account.all_trades(os.path.join(ROOT, 'data'))
         extra['pnl.md'] = account.pnl_markdown(trades, account.gold_history(os.path.join(ROOT, 'data')), report.money, now)
-        extra['sensecheck.md'] = account.spotchecks(os.path.join(ROOT, 'data'), acct, cfg['houses'], st, report.money)
+        extra['sensecheck.md'] = account.spotchecks(os.path.join(ROOT, 'data'), acct, cfg['houses'], hist, report.money)
+    try:
+        tsm_items, tsm_date = tsm.load(os.path.join(ROOT, 'data'))
+        extra['alignment.md'], _ = align.report(acct, hist, cfg['houses'], tsm_items, tsm_date, cur, eng.stats)
+    except Exception:
+        import traceback
+        log('alignment report failed:\n' + traceback.format_exc())
     report.write_all(ROOT, ideas, movers, meta, cfg.get('addon_dir'), prices, extra)
     log(f'report: {len(ideas)} ideas, {len(movers)} movers, {len(prices)} prices' + (f", {len(acct['trades'])} trades in the addon" if acct else ''))
 
@@ -280,7 +290,7 @@ def price_table(eng, cur, ideas, acct, items, top_n=400):
 def cmd_sync(cfg):
     if not cfg.get('git', {}).get('push', False):
         return
-    paths = ['data/daily', 'data/latest', 'reports']
+    paths = ['data/daily', 'data/latest', 'data/tsm', 'reports']
     run = lambda *a: subprocess.run(['git', *a], cwd=CODE, capture_output=True, text=True)
     run('add', '--', *[p for p in paths + ['data/account'] if os.path.exists(os.path.join(CODE, p))])
     if run('diff', '--cached', '--quiet').returncode == 0:

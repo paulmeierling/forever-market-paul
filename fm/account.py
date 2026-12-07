@@ -7,7 +7,7 @@ Permanent records (git-tracked, append-only, deduplicated):
   data/account/spotchecks.csv  what the game showed vs what the API said for the same hour
 Overwritten each run: data/account/positions.json (open lots), reports/pnl.md, reports/sensecheck.md
 """
-import csv, json, os, statistics, time
+import csv, hashlib, json, os, statistics, time
 from collections import defaultdict
 from datetime import datetime, timezone
 
@@ -59,10 +59,24 @@ def load(cfg):
     gpts = (db.get('gold') or {}).get('points') or []
     gdaily = (db.get('gold') or {}).get('daily') or {}
     spots = db.get('spot') or []
+    scans = db.get('scans') or []
+    scans = scans if isinstance(scans, list) else list(scans.values())
+    # AH sales the addon saw by mail but couldn't tie to an item (suffix gear before 2.1): keep them as trades
+    booked = {(t.get('name'), round(t.get('proceeds') or 0)) for t in (trades if isinstance(trades, list) else list(trades.values()))}
+    orphans = []
+    for key, m in (db.get('mail') or {}).items():
+        if m.get('kind') == 'seller' and m.get('item') and m.get('price'):
+            net = (m.get('price') or 0) - (m.get('ahCut') or 0)
+            if (m['item'], round(net)) not in booked:
+                orphans.append({'id': 'mail-' + hashlib.md5(key.encode('utf8')).hexdigest()[:10], 'at': m.get('firstSeen') or m.get('arrivedAt'),
+                                'char': m.get('character'), 'item': m.get('itemID') or '', 'name': m['item'],
+                                'qty': m.get('count') or 1, 'cost': 0, 'fees': 0, 'proceeds': net, 'cut': m.get('ahCut') or 0,
+                                'profit': net, 'tag': 'own stock', 'channel': 'ah', 'house': m.get('house'), 'noBasis': True})
     return {'gold': gold, 'chars': {k: c.get('money') for k, c in chars.items()}, 'held': dict(held), 'skills': skills,
             'known_outputs': known, 'lots': lots, 'names': names, 'sell': sell, 'trades': trades,
             'gold_points': gpts if isinstance(gpts, list) else list(gpts.values()), 'gold_daily': gdaily,
-            'spots': spots if isinstance(spots, list) else list(spots.values()), 'errors': db.get('errors') or []}
+            'spots': spots if isinstance(spots, list) else list(spots.values()), 'errors': db.get('errors') or [],
+            'scans': scans, 'orphan_sales': orphans}
 
 
 # ---------------------------------------------------------------- permanent csv files
@@ -86,7 +100,7 @@ def _append(path, cols, rows, key):
 
 def store(root, acct):
     trades = []
-    for t in acct['trades']:
+    for t in list(acct['trades']) + acct.get('orphan_sales', []):
         trades.append({'id': t.get('id'), 'at': t.get('at'), 'date': _d(t.get('at') or 0), 'char': t.get('char'),
                        'item': t.get('item'), 'name': t.get('name'), 'qty': t.get('qty'), 'cost': round(t.get('cost') or 0),
                        'fees': round(t.get('fees') or 0), 'proceeds': round(t.get('proceeds') or 0),
@@ -188,16 +202,15 @@ def pnl_markdown(trades, gold, money, now):
 
 
 # ---------------------------------------------------------------- sense check: game vs API
-def spotchecks(root, acct, houses, store_obj, money):
+def spotchecks(root, acct, houses, hist, money):
     rows = []
-    by_name = {}
-    for name, h in houses.items():
-        by_name[name] = store_obj.hourly(h['id'], 21)
+    by_name = hist
     for s in acct['spots']:
         hist = by_name.get(s.get('house'), {})
         key = str(s.get('item'))
-        cands = [r for r in hist.get(key, []) if abs(r['ts'] - s['at']) <= 90 * 60 and r['min'] is not None]
-        api = min(cands, key=lambda r: abs(r['ts'] - s['at'])) if cands else None
+        cands = [r for r in hist.get(key, []) if abs(r[0] - s['at']) <= 90 * 60 and r[3] is not None]
+        best = min(cands, key=lambda r: abs(r[0] - s['at'])) if cands else None
+        api = {'ts': best[0], 'n': best[1], 'qty': best[2], 'min': best[3]} if best else None
         raw = (s.get('rows') or [{}])[0]
         rows.append({'at': s['at'], 'date': _d(s['at']), 'house': s.get('house'), 'item': s.get('item'), 'kind': s.get('kind'),
                      'game_min': s.get('min'), 'game_qty': s.get('qty'), 'game_n': s.get('n'),

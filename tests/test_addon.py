@@ -21,7 +21,7 @@ ForeverTradePlan = { generated = time() - 600, bankroll = 300000,
              [4234] = { alliance = { f = 320 }, blackwater = { f = 500 } } },
   unnamed = { 999001 } }
 ''')
-for fn in ['Core.lua', 'Plan.lua', 'Inventory.lua', 'Book.lua', 'Ledger.lua', 'Gold.lua', 'Spot.lua', 'UI.lua']:
+for fn in ['Core.lua', 'Plan.lua', 'Inventory.lua', 'Book.lua', 'Ledger.lua', 'Gold.lua', 'Spot.lua', 'Scan.lua', 'UI.lua']:
     L.execute(open(ADDON + fn).read())
 
 L.execute(r'''
@@ -78,6 +78,27 @@ advance(30); TRADE_PARTNER = "Randomguy"; TRADE = {gave = {{4234, 2}}, got = {},
 fire("TRADE_SHOW"); fire("TRADE_PLAYER_ITEM_CHANGED", 1); fire("TRADE_MONEY_CHANGED"); fire("TRADE_ACCEPT_UPDATE", 1, 1)
 fire("UI_INFO_MESSAGE", 0, "Trade complete."); setMoney(MONEY + 900); fire("TRADE_CLOSED"); flush()
 
+-- 8. suffix gear: posted, then sold; the invoice name isn't a known item name
+C_Item.GetItemName = function(loc) return loc.name end
+advance(30); fire("AUCTION_HOUSE_SHOW")
+C_AuctionHouse.PostItem({id = 7001, name = "Renegade Bracers of the Whale"}, 2, 1, 0, 2000); setMoney(MONEY - 50)
+fire("AUCTION_HOUSE_CLOSED")
+advance(3600)
+MAIL = {}   -- earlier mail was collected
+MAIL[#MAIL + 1] = {sender = "Alliance Auction House", subject = "Auction successful: Renegade Bracers of the Whale", money = 1950, daysLeft = 29.5,
+   invoice = {"seller", "Renegade Bracers of the Whale", "", 2000, 1, 50, 100, 0, 0, 0, 1}}
+fire("MAIL_SHOW"); fire("MAIL_INBOX_UPDATE"); fire("MAIL_CLOSED")
+
+-- 9. full scan
+AuctionHouseFrame = { IsShown = function() return true end }
+REPL = { {itemID = 2452, count = 20, buyout = 20 * 1500}, {itemID = 2452, count = 5, buyout = 5 * 1400}, {itemID = 14047, count = 1, buyout = 500} }
+C_AuctionHouse.ReplicateItems = function() end
+C_AuctionHouse.GetNumReplicateItems = function() return #REPL end
+C_AuctionHouse.GetReplicateItemInfo = function(i) local r = REPL[i + 1]
+  return nil, nil, r.count, nil, nil, nil, nil, nil, nil, r.buyout, nil, nil, nil, nil, nil, nil, r.itemID end
+SlashCmdList.FOREVERMARKET("scan")
+fire("REPLICATE_ITEM_LIST_UPDATE"); flush(); flush()
+
 -- UI: every tab, tooltip lines
 for _, t in ipairs({ "plan", "sell", "pnl", "gold" }) do FM.toggle(t) end
 GameTooltip.lines = {}; TOOLTIP_CB(GameTooltip, { id = 2319 })
@@ -123,4 +144,9 @@ hl = by[('Item4234', 'gap')]
 assert hl['qty'] == 2 and hl['profit'] == 900 - 2 * 50, hl
 assert lots.get(4234) and lots[4234][0]['q'] == 3, lots
 assert not errs, errs
+rb = [t for t in trades if t['name'] == 'Renegade Bracers of the Whale' or t['item'] == 7001]
+assert rb and rb[0]['proceeds'] == 1900, rb
+scans = [dict(x) for x in db.scans.values()]
+assert scans and scans[0]['items'] == 2 and dict(scans[0]['d'])[2452].startswith('1400,25,2'), [dict(x['d']) for x in scans]
+print('full scan:', dict(scans[0]['d']))
 print('OK')
