@@ -50,3 +50,15 @@ id,at,date,char,item,name,qty,cost,fees,proceeds,cut,profit,roi,hold_days,tag,ch
 49,1796591337,2026-12-06 21:08,Stab,270067,Wild Headdress,1,0,0,4240,0,4240,,,own stock,vendor,alliance,,1
 50,1796591750,2026-12-06 21:15,Stab,1710,Greater Healing Potion,1,0,0,125,0,125,,,own stock,vendor,alliance,,1
 51,1796591751,2026-12-06 21:15,Stab,1477,Scroll of Agility II,1,0,0,87,0,87,,,own stock,vendor,alliance,,1
+52,1796610850,2026-12-07 02:34,Stab,3778,Taut Compound Bow,1,0,0,1541,0,1541,,,own stock,vendor,alliance,,1
+53,1796610851,2026-12-07 02:34,Stab,1707,Stormwind Brie,2,0,0,124,0,124,,,own stock,vendor,alliance,,1
+54,1796610851,2026-12-07 02:34,Stab,2836,Coarse Stone,3,0,0,45,0,45,,,own stock,vendor,alliance,,1
+mail-545524e489,1796443406,2026-12-05 04:03,Pierpoint,,Conjurer's Breeches of the Owl,1,0,0,3667,192,3667,,,own stock,ah,alliance,,1
+mail-480ec3a1d2,1796443406,2026-12-05 04:03,Pierpoint,,Nightsky Wristbands,1,0,0,1539,81,1539,,,own stock,ah,alliance,,1
+mail-53ed8e2029,1796591778,2026-12-06 21:16,Pierpoint,,Renegade Bracers of the Whale,1,0,0,1900,100,1900,,,own stock,ah,alliance,,1
+mail-861e72b653,1796354662,2026-12-04 03:24,Pierpoint,,Deviate Scale Belt,1,0,0,28293,1489,28293,,,own stock,ah,alliance,,1
+mail-a8fafcb0a9,1796443406,2026-12-05 04:03,Pierpoint,,Scroll: UPDOG,1,0,0,570,30,570,,,own stock,ah,alliance,,1
+mail-59990d7bbd,1796350425,2026-12-04 02:13,Pierpoint,,Craftsman's Writ: Guardian Cloak,1,0,0,3704,194,3704,,,own stock,ah,alliance,,1
+mail-e82ad5fccf,1796610964,2026-12-07 02:36,Pierpoint,,Conjurer's Mantle of the Sorcerer,1,0,0,2394,126,2394,,,own stock,ah,alliance,,1
+mail-63b640cfd5,1796443406,2026-12-05 04:03,Pierpoint,,Pattern: Black Silk Pack,1,0,0,1330,69,1330,,,own stock,ah,alliance,,1
+mail-b893879d8b,1796443406,2026-12-05 04:03,Pierpoint,,Renegade Pauldrons of the Knight,1,0,0,3894,204,3894,,,own stock,ah,alliance,,1
