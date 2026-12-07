@@ -1,31 +1,32 @@
 # Sense check: game vs API
 
-95 searches matched to an API snapshot within 90 minutes.
+123 searches matched to an API snapshot within 90 minutes.
 
 | Kind | House | Checks | Median game/API min | Within 5% | Stacks priced x qty? |
 |---|---|---|---|---|---|
-| commodity | alliance | 51 | 1.24 | 14% | no |
-| commodity | blackwater | 17 | 1.25 | 18% | no |
-| item | alliance | 27 | 0.91 | 11% | no |
+| commodity | alliance | 54 | 1.22 | 13% | no |
+| commodity | blackwater | 33 | 1.00 | 39% | no |
+| item | alliance | 33 | 1.01 | 18% | no |
+| item | blackwater | 3 | 0.52 | 0% | no |
 
-Typical gap between your search and the nearest API snapshot: -14 minutes.
+Typical gap between your search and the nearest API snapshot: -13 minutes.
 
 Biggest mismatches (prices move, so a few are normal; many mean a mapping problem):
 
 | When | House | Item | Game min | API min | Ratio |
 |---|---|---|---|---|---|
-| 2026-12-07 02:52 | blackwater | 4278 | 8s89c | 3s50c | 2.54 |
-| 2026-12-07 02:52 | blackwater | 4278 | 8s89c | 3s50c | 2.54 |
-| 2026-12-07 02:53 | alliance | 4278 | 4s07c | 1s69c | 2.408 |
-| 2026-12-07 02:53 | alliance | 4278 | 4s07c | 1s69c | 2.408 |
-| 2026-12-07 02:53 | alliance | 4278 | 4s08c | 1s69c | 2.414 |
-| 2026-12-07 02:53 | alliance | 4278 | 4s08c | 1s69c | 2.414 |
-| 2026-12-07 02:53 | alliance | 4278 | 4s08c | 1s69c | 2.414 |
-| 2026-12-07 02:53 | alliance | 252896 | 19s88c | 31s98c | 0.622 |
-| 2026-12-07 02:53 | alliance | 252896 | 19s88c | 31s98c | 0.622 |
-| 2026-12-07 02:53 | alliance | 252896 | 19s88c | 31s98c | 0.622 |
-| 2026-12-07 02:55 | blackwater | 4278 | 8s89c | 3s50c | 2.54 |
-| 2026-12-07 02:55 | blackwater | 4278 | 8s89c | 3s50c | 2.54 |
 | 2026-12-07 03:01 | alliance | 2732 | 3s75c | 19s90c | 0.188 |
 | 2026-12-07 03:01 | alliance | 2732 | 3s75c | 19s90c | 0.188 |
 | 2026-12-07 03:01 | alliance | 2732 | 3s75c | 19s90c | 0.188 |
+| 2026-12-07 03:49 | blackwater | 2745 | 6s88c | 3s90c | 1.764 |
+| 2026-12-07 03:49 | blackwater | 2745 | 6s88c | 3s90c | 1.764 |
+| 2026-12-07 03:49 | blackwater | 2745 | 6s88c | 3s90c | 1.764 |
+| 2026-12-07 03:55 | blackwater | 20075 | 50s00c | 95s67c | 0.523 |
+| 2026-12-07 03:55 | blackwater | 20075 | 50s00c | 95s67c | 0.523 |
+| 2026-12-07 03:55 | blackwater | 20075 | 50s00c | 95s67c | 0.523 |
+| 2026-12-07 03:58 | alliance | 5974 | 11s89c | 4s98c | 2.388 |
+| 2026-12-07 03:58 | alliance | 5974 | 11s89c | 4s98c | 2.388 |
+| 2026-12-07 03:58 | alliance | 5974 | 11s89c | 4s98c | 2.388 |
+| 2026-12-07 03:59 | alliance | 252452 | 2s88c | 12s00c | 0.24 |
+| 2026-12-07 03:59 | alliance | 252452 | 2s88c | 12s00c | 0.24 |
+| 2026-12-07 03:59 | alliance | 252452 | 2s88c | 12s00c | 0.24 |
