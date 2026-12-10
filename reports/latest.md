@@ -1,101 +1,97 @@
-# Forever market ideas, 2026-12-10 20:20 UTC
+# Forever market ideas, 2026-12-10 21:20 UTC
 
-Houses: alliance (264546 listings), horde (283802 listings), blackwater (32997 listings). History: 93 hours. Bankroll 32g57s37c, max 4g88s61c per idea.
+Houses: alliance (269247 listings), horde (294870 listings), blackwater (34463 listings). History: 94 hours. Bankroll 32g57s37c, max 4g88s61c per idea.
 
 ## Vendor floor (buy and sell to a vendor, certain)
 
-| Item | Buy | Qty | Max unit | Cost | Sell | Target | Profit | Days | Sold/day | Conf | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| Jazeraint Bracers | blackwater | 1 | 25s00c | 25s00c | vendor | 29s13c | **4s13c** | - | - | certain | 1 listing(s) up to 2500c, vendor pays 2913c |
-| Green Hills of Stranglethorn - Page 6 | blackwater | 4 | 3s45c | 13s80c | vendor | 3s75c | **1s20c** | - | - | certain | 2 listing(s) up to 345c, vendor pays 375c |
-| Pristine Hide | alliance | 1 | 1s52c | 1s52c | vendor | 2s50c | **98c** | - | - | certain | 1 listing(s) up to 152c, vendor pays 250c |
+None right now.
 
 ## House gaps (buy in one AH, sell in another)
 
 | Item | Buy | Qty | Max unit | Cost | Sell | Target | Profit | Days | Sold/day | Conf | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Thug Shirt | blackwater | 5 | 90s00c | 4g50s00c | alliance | 2g67s00c | **8g18s25c** | 0.9 | 5.6 | history | alliance: 14 listed, 25th pct 59897c; blackwater from 9000c; route: buy in Booty Bay, mail to yourself |
-| Dreadmist Bracers | alliance | 2 | 2g40s70c | 4g81s40c | blackwater | 7g22s10c | **7g46s17c** | 0.4 | 4.8 | history | blackwater: 7 listed, 25th pct 99996c; alliance from 24070c; route: fly to Booty Bay |
-| Lightforge Belt | alliance | 2 | 2g34s00c | 4g68s00c | blackwater | 6g92s99c | **7g10s08c** | 0.1 | 13.6 | history | blackwater: 7 listed, 25th pct 69999c; alliance from 23400c; route: fly to Booty Bay |
-| Bracers of Valor | alliance | 2 | 2g34s00c | 4g68s00c | blackwater | 6g93s97c | **7g11s75c** | 0.2 | 9.5 | history | blackwater: 4 listed, 25th pct 70098c; alliance from 23400c; route: fly to Booty Bay |
-| Ogre Magi's Mantle | alliance | 2 | 1g65s00c | 3g30s00c | blackwater | 5g72s97c | **6g44s05c** | 0.5 | 3.7 | history | blackwater: 4 listed, 25th pct 71998c; alliance from 16500c; route: fly to Booty Bay |
-| Dreadmist Bracers | alliance | 2 | 2g40s70c | 4g81s40c | blackwater | 7g37s10c | **7g71s67c** | 0.3 | 6.2 | history | blackwater: 2 listed, 25th pct 99996c; alliance from 24070c; route: fly to Booty Bay |
-| Pattern: Truefaith Vestments | alliance | 3 | 1g62s55c | 4g87s65c | blackwater | 5g40s00c | **8g89s35c** | 1.1 | 2.7 | history | blackwater: 3 listed, 25th pct 99000c; alliance from 16255c; route: fly to Booty Bay |
-| Nightfin Soup | alliance | 393 | 1s25c | 4g88s19c | blackwater | 4s11c | **8g84s25c** | 1.1 | 356.8 | history | blackwater: 13 listed, 25th pct 415c; alliance from 123c; route: fly to Booty Bay |
-| Raw Nightfin Snapper | alliance | 488 | 1s01c | 4g87s80c | blackwater | 3s99c | **11g67s25c** | 1.6 | 314.8 | history | blackwater: 17 listed, 25th pct 497c; alliance from 98c; route: fly to Booty Bay |
-| Windrunner Legguards | alliance | 1 | 4g50s95c | 4g50s95c | blackwater | 13g56s30c | **7g1s90c** | 0.9 | 1.2 | history | blackwater: 1 listed, 25th pct 206888c; alliance from 45095c; route: fly to Booty Bay |
-| Bracers of Valor | alliance | 2 | 2g43s99c | 4g87s09c | blackwater | 7g31s97c | **7g57s26c** | 1.2 | 1.7 | history | blackwater: 3 listed, 25th pct 79898c; alliance from 24310c; route: fly to Booty Bay |
-| Devout Gloves | alliance | 2 | 2g22s53c | 4g45s06c | blackwater | 7g30s59c | **7g96s94c** | 0.2 | 11.0 | history | blackwater: 7 listed, 25th pct 163577c; alliance from 22253c; route: fly to Booty Bay |
-| Black Mageweave Boots | alliance | 3 | 1g60s88c | 4g82s64c | blackwater | 4g82s64c | **7g48s09c** | 1.0 | 3.0 | history | blackwater: 7 listed, 25th pct 59990c; alliance from 16088c; route: fly to Booty Bay |
-| Devout Bracers | alliance | 2 | 2g34s00c | 4g68s00c | blackwater | 7g5s00c | **7g30s50c** | 0.2 | 9.2 | history | blackwater: 2 listed, 25th pct 72499c; alliance from 23400c; route: fly to Booty Bay |
-| Ornate Mithril Gloves | alliance | 4 | 99s00c | 3g96s00c | blackwater | 2g97s00c | **6g13s80c** | 0.9 | 4.7 | history | blackwater: 5 listed, 25th pct 39547c; alliance from 9900c; route: fly to Booty Bay |
+| Ogre Magi's Mantle | alliance | 3 | 1g40s00c | 4g20s00c | blackwater | 4g95s00c | **8g42s25c** | 0.8 | 3.7 | history | blackwater: 4 listed, 25th pct 71998c; alliance from 14000c; route: fly to Booty Bay |
+| Ornate Mithril Gloves | alliance | 6 | 99s00c | 3g99s00c | blackwater | 2g97s00c | **11g15s70c** | 1.3 | 4.6 | history | blackwater: 6 listed, 25th pct 39500c; alliance from 6000c; route: fly to Booty Bay |
+| Thug Shirt | blackwater | 5 | 90s00c | 4g50s00c | alliance | 2g67s00c | **8g18s25c** | 0.9 | 5.7 | history | alliance: 16 listed, 25th pct 57500c; blackwater from 9000c; route: buy in Booty Bay, mail to yourself |
+| Large Raw Mightfish | alliance | 48 | 10s00c | 4g80s00c | blackwater | 29s68c | **7g30s95c** | 0.5 | 97.0 | history | blackwater: 3 listed, 25th pct 2998c; alliance from 1000c; route: fly to Booty Bay |
+| Hot Spices | alliance | 927 | 53c | 4g88s22c | blackwater | 1s52c | **7g13s09c** | 0.6 | 1554.8 | history | blackwater: 9 listed, 25th pct 154c; alliance from 50c; route: fly to Booty Bay |
+| Lightforge Belt | alliance | 2 | 2g35s00c | 4g70s00c | blackwater | 7g4s01c | **7g26s82c** | 0.1 | 13.7 | history | blackwater: 6 listed, 25th pct 75055c; alliance from 23500c; route: fly to Booty Bay |
+| Dreadmist Bracers | alliance | 2 | 2g38s69c | 4g77s38c | blackwater | 7g17s00c | **7g41s52c** | 0.4 | 4.8 | history | blackwater: 8 listed, 25th pct 97490c; alliance from 23869c; route: fly to Booty Bay |
+| Bracers of Valor | alliance | 2 | 2g33s98c | 4g67s95c | blackwater | 6g93s97c | **7g11s80c** | 0.2 | 9.5 | history | blackwater: 5 listed, 25th pct 70098c; alliance from 23397c; route: fly to Booty Bay |
+| Beaststalker's Belt | alliance | 2 | 2g25s18c | 4g50s36c | blackwater | 6g75s54c | **6g98s06c** | 0.3 | 6.8 | history | blackwater: 9 listed, 25th pct 98898c; alliance from 22518c; route: fly to Booty Bay |
+| Bracers of Valor | alliance | 2 | 2g35s00c | 4g68s98c | blackwater | 6g93s87c | **7g10s60c** | 0.8 | 2.5 | history | blackwater: 1 listed, 25th pct 70088c; alliance from 23398c; route: fly to Booty Bay |
+| Dreadmist Bracers | alliance | 2 | 2g38s70c | 4g77s39c | blackwater | 7g20s00c | **7g46s61c** | 0.3 | 6.2 | history | blackwater: 1 listed, 25th pct 119999c; alliance from 23869c; route: fly to Booty Bay |
+| Nightfin Soup | alliance | 399 | 1s24c | 4g87s54c | blackwater | 4s10c | **9g2s50c** | 1.1 | 358.2 | history | blackwater: 12 listed, 25th pct 415c; alliance from 119c; route: fly to Booty Bay |
+| Pattern: Truefaith Vestments | alliance | 3 | 1g62s54c | 4g87s62c | blackwater | 5g37s00c | **8g81s73c** | 1.1 | 2.7 | history | blackwater: 3 listed, 25th pct 99000c; alliance from 16254c; route: fly to Booty Bay |
+| Raw Nightfin Snapper | alliance | 494 | 1s00c | 4g88s02c | blackwater | 3s99c | **11g87s38c** | 1.6 | 313.8 | history | blackwater: 16 listed, 25th pct 497c; alliance from 98c; route: fly to Booty Bay |
+| Gauntlets of Valor | alliance | 2 | 2g38s00c | 4g76s00c | blackwater | 6g70s00c | **6g63s00c** | 0.2 | 12.5 | history | blackwater: 1 listed, 25th pct 165044c; alliance from 23800c; route: fly to Booty Bay |
 
 ## Flips (bought below fair value, relist at fair value)
 
 | Item | Buy | Qty | Max unit | Cost | Sell | Target | Profit | Days | Sold/day | Conf | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Libram of Resilience | alliance | 51 | 11s99c | 4g81s45c | alliance | 38s79c | **13g97s94c** | 0.8 | 65.8 | history | fair value 3999c (median of 25th pct), cheapest 898c |
-| Craftsman's Writ: Gnomish Universal Remote | alliance | 43 | 11s99c | 4g86s86c | alliance | 33s95c | **9g0s00c** | 0.9 | 48.9 | history | fair value 3500c (median of 25th pct), cheapest 1128c |
-| Craftsman's Writ: Big Bronze Knife | alliance | 21 | 23s10c | 4g79s35c | alliance | 66s92c | **8g55s71c** | 0.6 | 33.3 | history | fair value 6899c (median of 25th pct), cheapest 2200c |
-| Craftsman's Writ: Gyromatic Micro-Adjuster | alliance | 17 | 27s60c | 4g67s20c | alliance | 77s60c | **7g86s04c** | 0.5 | 33.2 | history | fair value 8000c (median of 25th pct), cheapest 2560c |
-| Solid Dynamite | blackwater | 115 | 5s20c | 4g87s86c | blackwater | 11s62c | **6g48s05c** | 0.4 | 259.9 | history | fair value 1198c (median of 25th pct), cheapest 410c |
-| Scroll of Agility IV | alliance | 16 | 30s36c | 4g85s76c | alliance | 50s91c | **2g88s08c** | - | 345.2 | history | fair value 5248c (median of 25th pct), cheapest 3036c |
-| Scroll of Agility III | alliance | 81 | 6s33c | 4g86s08c | alliance | 9s57c | **2g50s63c** | 0.3 | 256.7 | history | fair value 987c (median of 25th pct), cheapest 589c |
-| Craftsman's Writ: Inlaid Mithril Cylinder | alliance | 30 | 6s57c | 61s44c | alliance | 15s52c | **3g80s88c** | 0.6 | 53.7 | history | fair value 1600c (median of 25th pct), cheapest 100c |
-| Craftsman's Writ: Guardian Cloak | alliance | 53 | 8s96c | 4g74s21c | alliance | 17s35c | **3g99s53c** | 1.0 | 52.4 | history | fair value 1789c (median of 25th pct), cheapest 893c |
-| Mechanical Chicken | alliance | 4 | 1g0s00c | 4g0s00c | alliance | 1g75s56c | **2g67s13c** | 0.7 | 5.5 | history | fair value 18099c (median of 25th pct), cheapest 10000c |
-| Plans: Mithril Spurs | alliance | 3 | 1g50s00c | 4g50s00c | alliance | 2g42s40c | **2g40s85c** | 0.1 | 24.5 | history | fair value 24990c (median of 25th pct), cheapest 15000c |
-| Snowball | alliance | 82 | 5s91c | 4g84s29c | alliance | 9s68c | **2g69s83c** | 0.7 | 122.0 | history | fair value 998c (median of 25th pct), cheapest 590c |
-| Recipe: Roasted Kodo Meat | blackwater | 6 | 15s90c | 95s40c | blackwater | 1g72s66c | **7g85s17c** | 2.6 | 2.3 | history | fair value 17800c (median of 25th pct), cheapest 1590c |
-| Scroll of Spirit IV | alliance | 107 | 4s75c | 4g86s65c | alliance | 7s17c | **2g42s01c** | 0.4 | 274.3 | history | fair value 739c (median of 25th pct), cheapest 447c |
-| Craftsman's Writ: Gift of Arthas | alliance | 9 | 55s00c | 4g35s00c | alliance | 84s98c | **2g91s59c** | 0.1 | 86.5 | history | fair value 8761c (median of 25th pct), cheapest 4000c |
+| Libram of Resilience | alliance | 54 | 11s99c | 4g88s41c | alliance | 38s79c | **15g1s53c** | 0.8 | 68.0 | history | fair value 3999c (median of 25th pct), cheapest 700c |
+| Craftsman's Writ: Gnomish Universal Remote | alliance | 45 | 11s99c | 4g83s70c | alliance | 33s95c | **9g67s66c** | 0.8 | 55.1 | history | fair value 3500c (median of 25th pct), cheapest 611c |
+| Craftsman's Writ: Big Bronze Knife | alliance | 21 | 23s10c | 4g67s45c | alliance | 66s92c | **8g67s61c** | 0.6 | 33.8 | history | fair value 6899c (median of 25th pct), cheapest 2200c |
+| Craftsman's Writ: Gyromatic Micro-Adjuster | alliance | 17 | 27s60c | 4g69s19c | alliance | 77s60c | **7g84s05c** | 0.5 | 33.5 | history | fair value 8000c (median of 25th pct), cheapest 2759c |
+| Solid Dynamite | blackwater | 107 | 5s20c | 4g85s86c | blackwater | 11s62c | **5g71s03c** | 0.4 | 261.5 | history | fair value 1198c (median of 25th pct), cheapest 410c |
+| Craftsman's Writ: Gift of Arthas | alliance | 14 | 40s00c | 4g59s51c | alliance | 73s26c | **5g14s90c** | 0.2 | 87.2 | history | fair value 7553c (median of 25th pct), cheapest 2088c |
+| Recipe: Tasty Lion Steak | blackwater | 14 | 19s99c | 2g79s86c | blackwater | 71s78c | **5g74s32c** | 1.3 | 10.8 | history | fair value 7400c (median of 25th pct), cheapest 1999c |
+| Cloudy Stormsewn Cuffs | alliance | 24 | 20s00c | 4g80s00c | alliance | 37s38c | **3g72s35c** | 0.4 | 61.3 | history | fair value 3854c (median of 25th pct), cheapest 2000c |
+| Snickerfang Jowl | alliance | 94 | 5s20c | 4g88s44c | alliance | 8s85c | **3g1s54c** | 0.1 | 1156.7 | history | fair value 912c (median of 25th pct), cheapest 515c |
+| Craftsman's Writ: Green Lens | alliance | 32 | 18s91c | 4g85s57c | alliance | 32s50c | **5g2s28c** | 0.4 | 90.7 | history | fair value 3350c (median of 25th pct), cheapest 900c |
+| Powerful Poultice | alliance | 4 | 1g20s00c | 4g80s00c | alliance | 2g3s70c | **2g94s06c** | 0.1 | 65.9 | history | fair value 21000c (median of 25th pct), cheapest 12000c |
+| Scroll of Spirit IV | alliance | 113 | 4s50c | 4g84s83c | alliance | 7s16c | **2g84s17c** | 0.4 | 274.0 | history | fair value 738c (median of 25th pct), cheapest 407c |
+| Heavy Scorpid Scale | blackwater | 32 | 15s00c | 4g80s00c | blackwater | 27s94c | **2g79s86c** | 0.2 | 182.3 | history | fair value 2880c (median of 25th pct), cheapest 1500c |
+| Craftsman's Writ: Inlaid Mithril Cylinder | alliance | 32 | 11s00c | 72s45c | alliance | 14s73c | **3g75s47c** | 0.6 | 53.4 | history | fair value 1519c (median of 25th pct), cheapest 100c |
+| Craftsman's Writ: Heavy Quiver | alliance | 12 | 39s99c | 4g70s20c | alliance | 72s75c | **3g59s15c** | 0.3 | 40.5 | history | fair value 7500c (median of 25th pct), cheapest 3911c |
 
 ## Crafts (buy materials, sell the product)
 
 | Item | Buy | Qty | Max unit | Cost | Sell | Target | Profit | Days | Sold/day | Conf | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Heavy Crocolisk Stew | blackwater | 161 | - | 3g54s20c | blackwater | 15s08c | **17g9s98c** | 3.0 | 53.9 | history | 2x Tender Crocolisk Meat @110c |
-| Strong Anti-Venom | blackwater | 172 | - | 3g42s28c | blackwater | 4s80c | **17g63s66c** | 3.0 | 57.6 | history | 1x Large Venom Sac @199c |
-| Smoked Sagefish | blackwater | 325 | - | 4g87s50c | blackwater | 5s82c | **11g20s28c** | 2.5 | 131.2 | history | 1x Raw Sagefish @150c |
-| Anti-Venom | blackwater | 169 | - | 4g86s72c | blackwater | 3s80c | **11g51s92c** | 1.4 | 117.4 | history | 1x Small Venom Sac @288c |
-| Hot Wolf Ribs | blackwater | 134 | - | 4g85s08c | blackwater | 12s60c | **9g50s09c** | 1.9 | 68.8 | history | 1x Red Wolf Meat @362c |
-| Heavy Kodo Stew | blackwater | 24 | - | 4g80s00c | blackwater | 39s22c | **11g20s06c** | 1.8 | 13.2 | history | 2x Heavy Kodo Meat @1000c |
-| Dark Leather Tunic | blackwater | 14 | - | 2g35s20c | blackwater | 69s84c | **5g95s90c** | 2.8 | 4.9 | history | 6x Medium Leather @205c; 1x Fine Thread @100c (vendor); 1x Gray Dye @350c (vendor) |
+| Strong Anti-Venom | blackwater | 180 | - | 3g58s20c | blackwater | 4s80c | **18g45s69c** | 3.0 | 60.3 | history | 1x Large Venom Sac @199c |
+| Anti-Venom | blackwater | 224 | - | 4g88s32c | blackwater | 3s80c | **16g83s61c** | 1.8 | 122.7 | history | 1x Small Venom Sac @218c |
+| Hot Wolf Ribs | blackwater | 134 | - | 4g86s42c | blackwater | 12s60c | **9g48s75c** | 1.9 | 70.6 | history | 1x Red Wolf Meat @363c |
+| Dark Leather Tunic | blackwater | 15 | - | 2g47s50c | blackwater | 92s15c | **9g27s41c** | 3.0 | 5.0 | history | 6x Medium Leather @200c; 1x Fine Thread @100c (vendor); 1x Gray Dye @350c (vendor) |
+| Heavy Kodo Stew | blackwater | 24 | - | 4g80s00c | blackwater | 39s22c | **11g20s06c** | 1.8 | 13.1 | history | 2x Heavy Kodo Meat @1000c |
+| Lean Venison | alliance | 125 | - | 4g86s25c | alliance | 4s40c | **5g59s65c** | 0.1 | 946.5 | history | 1x Stag Meat @389c |
 | Handstitched Leather Bracers | blackwater | 3 | - | 9s12c | blackwater | 1g94s97c | **4g88s05c** | 2.8 | 1.1 | history | 2x Light Leather @137c; 3x Coarse Thread @10c (vendor) |
-| Lean Venison | alliance | 116 | - | 4g87s20c | alliance | 4s40c | **4g83s40c** | 0.1 | 949.4 | history | 1x Stag Meat @420c |
-| Roasted Kodo Meat | alliance | 97 | - | 4g84s03c | alliance | 4s85c | **4g9s82c** | 0.3 | 287.5 | history | 1x Kodo Meat @499c |
-| Herbalist's Gloves | blackwater | 8 | - | 4g57s28c | blackwater | 1g21s24c | **3g67s15c** | 1.3 | 6.1 | history | 8x Medium Leather @205c; 4x Kingsblood @969c; 2x Fine Thread @100c (vendor) |
-| Big Bear Steak | blackwater | 97 | - | 4g1s58c | blackwater | 8s73c | **3g18s21c** | 3.0 | 32.6 | history | 1x Big Bear Meat @414c |
-| Heavy Leather Ball | alliance | 51 | - | 4g84s50c | alliance | 18s92c | **4g31s93c** | 0.4 | 126.2 | history | 2x Heavy Leather @425c; 1x Fine Thread @100c (vendor) |
-| Goldthorn Tea | blackwater | 36 | - | 4g86s00c | blackwater | 6s69c | **3g33s22c** | 0.5 | 77.3 | history | 1x Goldthorn @1345c; 1x Refreshing Spring Water @5c (vendor) |
-| Fine Leather Gloves | alliance | 80 | - | 4g84s80c | alliance | 9s68c | **2g50s93c** | 1.5 | 51.8 | history | 1x Cured Light Hide @186c; 4x Light Leather @100c; 2x Coarse Thread @10c (vendor) |
+| Roasted Kodo Meat | alliance | 97 | - | 4g84s03c | alliance | 4s85c | **4g9s82c** | 0.3 | 285.8 | history | 1x Kodo Meat @499c |
+| Herbalist's Gloves | blackwater | 8 | - | 4g52s80c | blackwater | 1g21s24c | **3g71s63c** | 1.3 | 6.1 | history | 8x Medium Leather @200c; 4x Kingsblood @965c; 2x Fine Thread @100c (vendor) |
+| Heavy Leather Ball | alliance | 52 | - | 4g82s56c | alliance | 18s67c | **4g39s62c** | 0.4 | 125.5 | history | 2x Heavy Leather @414c; 1x Fine Thread @100c (vendor) |
+| Goldthorn Tea | blackwater | 36 | - | 4g84s56c | blackwater | 6s69c | **3g34s66c** | 0.5 | 76.8 | history | 1x Goldthorn @1341c; 1x Refreshing Spring Water @5c (vendor) |
+| Red Whelp Gloves | blackwater | 6 | - | 4g85s64c | blackwater | 1g45s49c | **2g56s36c** | 1.5 | 4.0 | history | 6x Red Whelp Scale @1199c; 4x Medium Leather @200c; 1x Fine Thread @100c (vendor) |
+| Fine Leather Gloves | alliance | 81 | - | 4g86s81c | alliance | 9s68c | **2g58s11c** | 1.6 | 51.5 | history | 1x Cured Light Hide @149c; 4x Light Leather @108c; 2x Coarse Thread @10c (vendor) |
+| Green Leather Armor | alliance | 11 | - | 4g76s19c | alliance | 66s93c | **2g23s23c** | 0.3 | 40.0 | history | 9x Heavy Leather @414c; 2x Green Dye @100c (vendor); 4x Fine Thread @100c (vendor) |
+| Dark Leather Shoulders | blackwater | 6 | - | 4g34s88c | blackwater | 1g26s10c | **2g8s23c** | 1.7 | 3.6 | history | 12x Medium Leather @200c; 1x Elixir of Lesser Agility @4298c; 1x Gray Dye @350c (vendor); 2x Fine Thread @100c (vendor) |
 
 ## Movers (25th-percentile price vs 7-day median)
 
 | Item | House | Now | 7d | Change | Sold/day | Listed |
 |---|---|---|---|---|---|---|
-| Sunscale Feather | horde | 5s01c | 01c | +50000% | 921.3 | 1216 |
-| Razor Arrow | horde | 04c | 02c | +100% | 73879.6 | 5794 |
-| Craftsman's Writ: Darkrune Gauntlets | alliance | 45g0s00c | 5s00c | +89900% | 74.8 | 20 |
-| Jagged Arrow | horde | 09c | 06c | +50% | 107639.7 | 10072 |
-| Rough Stone | alliance | 39c | 10c | +290% | 9879.4 | 8007 |
-| Hi-Impact Mithril Slugs | alliance | 06c | 04c | +50% | 56289.1 | 62692 |
-| Silver Contact | horde | 4s86c | 25c | +1844% | 1497.5 | 6714 |
-| Crafted Solid Shot | horde | 07c | 05c | +40% | 66105.5 | 193611 |
-| Ruined Leather Scraps | alliance | 1s98c | 37c | +435% | 5939.6 | 1726 |
-| Kodo Meat | horde | 22s00c | 56c | +3829% | 594.0 | 1941 |
-| Elixir of Minor Defense | horde | 75c | 05c | +1400% | 1574.1 | 3893 |
-| Rune of Opening | horde | 4s90c | 18c | +2622% | 834.4 | 1776 |
-| Raw Longjaw Mud Snapper | horde | 40c | 09c | +344% | 5066.3 | 19136 |
-| Heavy Shot | blackwater | 19c | 05c | +280% | 6030.1 | 13276 |
-| Spider Ichor | horde | 6s99c | 40c | +1648% | 1005.8 | 2622 |
-| Jet Black Feather | alliance | 19s50c | 1s11c | +1657% | 890.5 | 357 |
-| Silverleaf | alliance | 1s00c | 45c | +122% | 10715.9 | 18867 |
-| Hi-Impact Mithril Slugs | blackwater | 03c | 12c | -75% | 17258.2 | 6366 |
-| Hi-Impact Mithril Slugs | horde | 03c | 04c | -25% | 49431.3 | 36155 |
-| Black Diamond | alliance | 2s82c | 54c | +422% | 2735.9 | 6732 |
-| Mithril Gyro-Shot | blackwater | 25c | 15c | +67% | 14976.2 | 5200 |
-| Skinning Knife | alliance | 75s99c | 39c | +19385% | 48.4 | 92 |
-| Sunscale Feather | alliance | 1s20c | 01c | +11900% | 76.5 | 268 |
-| Wild Steelbloom | alliance | 5s73c | 1s71c | +235% | 3758.9 | 6569 |
-| Shiny Red Apple | horde | 1s00c | 20c | +400% | 2117.7 | 1945 |
+| Hi-Impact Mithril Slugs | horde | 87c | 04c | +2075% | 50488.7 | 91630 |
+| Exploding Shot | horde | 5s00c | 30c | +1567% | 22320.2 | 5446 |
+| Razor Arrow | horde | 05c | 02c | +150% | 73850.6 | 18776 |
+| Craftsman's Writ: Darkrune Gauntlets | alliance | 45g0s00c | 5s00c | +89900% | 74.3 | 30 |
+| Jagged Arrow | horde | 09c | 06c | +38% | 106983.8 | 22947 |
+| Raw Rainbow Fin Albacore | alliance | 1s00c | 06c | +1567% | 2199.6 | 4703 |
+| Sunscale Feather | horde | 33c | 01c | +3200% | 916.6 | 1337 |
+| Hi-Impact Mithril Slugs | alliance | 06c | 04c | +50% | 57080.6 | 47148 |
+| Crafted Solid Shot | horde | 07c | 05c | +40% | 69635.6 | 149176 |
+| Ruined Leather Scraps | alliance | 1s79c | 37c | +384% | 5903.4 | 4227 |
+| Elixir of Minor Defense | horde | 75c | 05c | +1400% | 1568.6 | 4481 |
+| Rune of Opening | horde | 4s90c | 19c | +2479% | 830.1 | 1873 |
+| Mithril Gyro-Shot | horde | 14c | 10c | +40% | 46090.4 | 22348 |
+| Raw Longjaw Mud Snapper | horde | 40c | 09c | +344% | 5102.9 | 18183 |
+| Heavy Shot | blackwater | 19c | 06c | +246% | 6118.0 | 11887 |
+| Kodo Meat | horde | 14s45c | 56c | +2458% | 596.3 | 2120 |
+| Coarse Grinding Stone | horde | 29s00c | 3s20c | +806% | 1611.2 | 379 |
+| Silverleaf | alliance | 1s00c | 46c | +115% | 10650.6 | 27004 |
+| Black Diamond | alliance | 2s82c | 54c | +422% | 2726.1 | 7011 |
+| Silver Contact | horde | 1s94c | 25c | +676% | 1488.4 | 8578 |
+| Mithril Gyro-Shot | blackwater | 25c | 15c | +67% | 14884.9 | 10800 |
+| Hi-Impact Mithril Slugs | blackwater | 05c | 11c | -55% | 17448.4 | 2366 |
+| Crafted Heavy Shot | blackwater | 89c | 08c | +1012% | 931.1 | 400 |
+| Formula: Enchant 2H Weapon - Lesser Intellect | horde | 49g8s09c | 20s00c | +24440% | 36.6 | 2 |
+| Shiny Red Apple | horde | 1s00c | 20c | +400% | 2169.2 | 1220 |
