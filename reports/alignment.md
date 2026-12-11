@@ -4,7 +4,7 @@
 
 | Source | What | Coverage |
 |---|---|---|
-| Blizzard API | every listing, hourly | 99 snapshots, 12-04 02:13 UTC to 12-11 02:20 UTC |
+| Blizzard API | every listing, hourly | 100 snapshots, 12-04 02:13 UTC to 12-11 03:20 UTC |
 | Addon full scans | every listing at your AH, exact time | 0 scan(s) (run /fm scan at the AH) |
 | Addon searches | items you looked at | 171 |
 | TSM | region-wide market value and sales | 7917 items, updated 2026-12-10 |
@@ -20,8 +20,8 @@ Share of items whose cheapest price agrees within 5%, comparing what the game sh
 
 ## TSM vs API
 
-Prices: TSM market value / API fair price on Alliance, median 1.03 over 2391 liquid items; 34% within 15%.
-Sales: our 3-house estimate / TSM region sold per day, median 5.97 over 2317 items (middle half 3.90-9.68). TSM covers 15 houses, so an honest estimate for 3 of them should be well below 1.
+Prices: TSM market value / API fair price on Alliance, median 1.03 over 2453 liquid items; 34% within 15%.
+Sales: our 3-house estimate / TSM region sold per day, median 5.98 over 2318 items (middle half 3.92-9.76). TSM covers 15 houses, so an honest estimate for 3 of them should be well below 1.
 
 ## Verdict
 
