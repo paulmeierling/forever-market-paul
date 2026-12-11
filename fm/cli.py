@@ -334,6 +334,8 @@ def _main(cmd, argv):
         if self_update():                    # new code: run it in a fresh process
             sys.exit(subprocess.call([sys.executable, '-m', 'fm', 'hourly', '--no-update'], cwd=CODE))
     cfg = load_config()
+    if cmd == 'hourly' and not cfg.get('hourly_enabled', True):
+        return                               # switched off: do nothing (no download, no processing)
     if cmd == 'check':
         cmd_check(cfg)
     elif cmd == 'scan':

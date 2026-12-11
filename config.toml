@@ -1,3 +1,4 @@
+hourly_enabled = false          # the scheduled hourly scan exits immediately while this is false
 # forever-market settings. Secrets go in config.local.toml (not committed).
 
 ruleset = 1                      # 1 = PvP (US/EU)
